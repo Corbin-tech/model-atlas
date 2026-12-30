@@ -1,0 +1,33 @@
+{
+  "name": "@model-atlas/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/pt-serif": "^5.3.1",
+    "@model-atlas/api": "workspace:*",
+    "@model-atlas/shared": "workspace:*",
+    "@trpc/client": "^11.7.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "d3": "^7.9.2",
+    "reka-ui": "^2.6.1",
+    "superjson": "^2.2.6",
+    "vue": "^3.5.24",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.1.5"
+  }
+}

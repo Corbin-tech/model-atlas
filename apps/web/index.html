@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var mode = localStorage.getItem("model-atlas-theme") || "system";
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = mode === "system" ? (dark ? "dark" : "light") : mode;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      data-icon-size="32"
+      href="/favicon-light-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      data-icon-size="64"
+      href="/favicon-light-64.png"
+    />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <script>
+      (function () {
+        var theme = document.documentElement.dataset.theme;
+        document
+          .querySelectorAll("link[data-icon-size]")
+          .forEach(function (link) {
+            var size = link.getAttribute("data-icon-size");
+            link.setAttribute(
+              "href",
+              "/favicon-" + theme + "-" + size + ".png",
+            );
+          });
+      })();
+    </script>
+    <title>Model Atlas — Compare open-weight models</title>
+    <meta
+      name="description"
+      content="Compare open-weight models by estimated local memory, illustrative task costs and demo scores. Inspect provider rates and evidence records."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Model Atlas — Compare open-weight models"
+    />
+    <meta
+      property="og:description"
+      content="Explore local memory estimates, illustrative task costs and demo scores for open-weight models."
+    />
+    <meta property="og:site_name" content="Model Atlas" />
+    <meta property="og:image" content="/atlas-social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Model Atlas — Compare open-weight models by memory, cost and capability. Illustrative demo."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/atlas-social.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Model Atlas — Compare open-weight models by memory, cost and capability. Illustrative demo."
+    />
+    <meta
+      name="twitter:title"
+      content="Model Atlas — Compare open-weight models"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore local memory estimates, illustrative task costs and demo scores for open-weight models."
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

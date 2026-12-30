@@ -1,0 +1,49 @@
+name: Model Atlas checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: atlas_ci
+          POSTGRES_DB: atlas_ci_test
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U atlas_ci -d atlas_ci_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Check formatting, lint, types, architecture and tests
+        env:
+          ATLAS_TEST_DATABASE_URL: postgresql://atlas_ci:disposable-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/atlas_ci_test
+        run: pnpm run check
+      - run: pnpm run build
+      - run: pnpm run check:portfolio
+      - run: pnpm run check:heroku

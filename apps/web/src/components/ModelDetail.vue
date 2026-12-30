@@ -1,0 +1,105 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { alignmentLabels, isLowSample, nicheLabels } from "@model-atlas/shared";
+import { useModelDetail } from "../composables/useModelDetail";
+import UiButton from "../ui/UiButton.vue";
+import { utcMinute as utc } from "../evidenceFormat";
+import ModelEvidence from "./ModelEvidence.vue";
+import ProviderOffers from "./ProviderOffers.vue";
+
+const props = defineProps<{ slug: string }>();
+defineEmits<{ close: [] }>();
+const dialog = ref<HTMLDialogElement>();
+const { model, detail, load, error } = useModelDetail(props.slug);
+function cycleFocus(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const controls = dialog.value?.querySelectorAll<HTMLElement>(
+    'button:enabled, a[href], [tabindex="0"]',
+  );
+  if (!controls?.length) return;
+  const first = controls.item(0);
+  const last = controls.item(controls.length - 1);
+  if (document.activeElement === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}
+onMounted(() => {
+  dialog.value?.showModal();
+  void load();
+});
+onBeforeUnmount(() => dialog.value?.close());
+</script>
+<template>
+  <dialog
+    ref="dialog"
+    class="ma-card ma-detail"
+    aria-labelledby="detail-name"
+    @keydown.tab="cycleFocus"
+    @close="$emit('close')"
+  >
+    <div class="ma-card-header">
+      <h2 id="detail-name" class="ma-card-title">
+        {{ model?.name ?? "Model details" }}
+      </h2>
+      <UiButton autofocus @click="dialog?.close()">Close</UiButton>
+    </div>
+    <div class="ma-card-body">
+      <div v-if="error" role="alert">
+        {{ error }} <UiButton @click="load">Retry</UiButton>
+      </div>
+      <p v-else-if="!model || !detail" role="status">Loading model details…</p>
+      <template v-else>
+        <span class="ma-badge ma-badge--primary">Illustrative demo</span>
+        <span
+          v-if="Date.parse(model.staleAfter) < Date.now()"
+          class="ma-badge ma-badge--warning"
+          >Stale</span
+        >
+        <span v-if="isLowSample(model)" class="ma-badge ma-badge--warning"
+          >Low sample</span
+        >
+        <p>
+          {{ model.creator }} · {{ model.country }} · {{ model.modality }} ·
+          {{ alignmentLabels[model.alignment] }} · {{ model.license }}
+        </p>
+        <p>Repository ID · {{ model.huggingFaceId }}</p>
+        <h3>{{ detail.benchmark.name }} · {{ detail.benchmark.version }}</h3>
+        <p class="ma-copy">
+          No source is linked to these scores. {{ model.sampleCount }} samples ·
+          measured {{ utc(model.measuredAt) }} · stale after
+          {{ utc(model.staleAfter) }}
+        </p>
+        <p>
+          Intelligence {{ model.intelligenceIndex }} · Coding
+          {{ model.codingIndex }} · Cyber {{ model.cyberIndex }} · Safety
+          {{ model.safetyIndex }} · Decision {{ model.decisionIndex }}
+        </p>
+        <p>
+          Demo task · ${{ model.costPerTaskUsd }} USD ·
+          {{ model.timePerTaskMinutes }} min ·
+          {{ model.outputTokensPerTask }} output tokens. Task cost is
+          independent of the provider rates below.
+        </p>
+        <h3>Local memory estimates</h3>
+        <ul v-if="model.hardwareRequirements.length">
+          <li v-for="(item, i) in model.hardwareRequirements" :key="i">
+            {{ item.precision.toUpperCase() }} · {{ item.memoryGb }} GB ·
+            {{ item.setup }} · {{ item.note }}
+          </li>
+        </ul>
+        <p v-else>No estimates available.</p>
+        <h3>Niche fit</h3>
+        <ul v-if="model.nicheFits.length">
+          <li v-for="item in model.nicheFits" :key="item.niche">
+            {{ nicheLabels[item.niche] }} · {{ item.score }}/100
+          </li>
+        </ul>
+        <p v-else>No niche scores available.</p>
+        <ModelEvidence :slug="model.slug" />
+        <h3>Illustrative provider offers</h3>
+        <ProviderOffers :offers="detail.offers" />
+      </template>
+    </div>
+  </dialog>
+</template>

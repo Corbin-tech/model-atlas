@@ -1,0 +1,327 @@
+@property --ambient-warm {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fae78b;
+}
+
+@property --ambient-cream {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3ddaa;
+}
+
+@property --ambient-peach {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ead4c6;
+}
+
+@property --ambient-rose {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9c4ed;
+}
+
+@property --ambient-cool {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4cadd;
+}
+
+@property --ambient-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.36;
+}
+
+@property --surface-canvas {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7efe2;
+}
+
+@property --surface-panel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbf6ea;
+}
+
+@property --surface-elevated {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fffdf7;
+}
+
+@property --surface-inset {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1e4d5;
+}
+
+@property --border-subtle {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d7c3b2;
+}
+
+@property --border-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9845c;
+}
+
+@property --signal-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6f4e9e;
+}
+
+@property --signal-primary-dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9ddf5;
+}
+
+@property --signal-positive {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #257164;
+}
+
+@property --signal-warning {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7f5205;
+}
+
+@property --signal-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ad3f68;
+}
+
+@property --signal-info {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #40599e;
+}
+
+@property --ink-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #211814;
+}
+
+@property --ink-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5b4b42;
+}
+
+@property --ink-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #75645a;
+}
+
+@property --surface-tint-warm {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6e5bd;
+}
+
+@property --surface-tint-rose {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3dff0;
+}
+
+@property --surface-tint-cool {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6e1f3;
+}
+
+@property --surface-tint-mint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfeee7;
+}
+
+@layer tokens {
+  :root {
+    --ma-candy-yellow: #fae78b;
+    --ma-candy-cream: #f3ddaa;
+    --ma-candy-peach: #ead4c6;
+    --ma-candy-pink: #e9c4ed;
+    --ma-candy-lavender: #d4cadd;
+
+    --ma-light-canvas: #f7efe2;
+    --ma-light-panel: #fbf6ea;
+    --ma-light-elevated: #fffdf7;
+    --ma-light-inset: #f1e4d5;
+    --ma-light-border: #d7c3b2;
+    --ma-light-border-strong: #a9845c;
+    --ma-light-ink: #211814;
+    --ma-light-ink-secondary: #5b4b42;
+    --ma-light-ink-muted: #75645a;
+    --ma-light-primary: #6f4e9e;
+    --ma-light-primary-dim: #e9ddf5;
+    --ma-light-positive: #257164;
+    --ma-light-warning: #7f5205;
+    --ma-light-danger: #ad3f68;
+    --ma-light-info: #40599e;
+    --ma-light-tint-warm: #f6e5bd;
+    --ma-light-tint-rose: #f3dff0;
+    --ma-light-tint-cool: #e6e1f3;
+    --ma-light-tint-mint: #dfeee7;
+
+    --ma-dark-canvas: #0d1a29;
+    --ma-dark-panel: #142334;
+    --ma-dark-elevated: #1a2c41;
+    --ma-dark-inset: #23374f;
+    --ma-dark-border: #344a64;
+    --ma-dark-border-strong: #6889aa;
+    --ma-dark-ink: #edf3f7;
+    --ma-dark-ink-secondary: #c5d1dc;
+    --ma-dark-ink-muted: #9fb0bf;
+    --ma-dark-primary: #c5d2f2;
+    --ma-dark-primary-dim: #31415f;
+    --ma-dark-positive: #8ccbb8;
+    --ma-dark-warning: #dfbd7d;
+    --ma-dark-danger: #e391a6;
+    --ma-dark-info: #9fc6e8;
+    --ma-dark-tint-warm: #3a3322;
+    --ma-dark-tint-rose: #3a2a38;
+    --ma-dark-tint-cool: #263653;
+    --ma-dark-tint-mint: #203a34;
+    --ma-dark-ambient-yellow: #5c573f;
+    --ma-dark-ambient-cream: #2f526e;
+    --ma-dark-ambient-peach: #3f4a68;
+    --ma-dark-ambient-pink: #463a64;
+    --ma-dark-ambient-lavender: #233f68;
+
+    --surface-canvas: var(--ma-light-canvas);
+    --surface-panel: var(--ma-light-panel);
+    --surface-elevated: var(--ma-light-elevated);
+    --surface-inset: var(--ma-light-inset);
+    --border-subtle: var(--ma-light-border);
+    --border-strong: var(--ma-light-border-strong);
+    --signal-primary: var(--ma-light-primary);
+    --signal-primary-dim: var(--ma-light-primary-dim);
+    --signal-positive: var(--ma-light-positive);
+    --signal-warning: var(--ma-light-warning);
+    --signal-danger: var(--ma-light-danger);
+    --signal-info: var(--ma-light-info);
+    --ink-primary: var(--ma-light-ink);
+    --ink-secondary: var(--ma-light-ink-secondary);
+    --ink-muted: var(--ma-light-ink-muted);
+    --surface-tint-warm: var(--ma-light-tint-warm);
+    --surface-tint-rose: var(--ma-light-tint-rose);
+    --surface-tint-cool: var(--ma-light-tint-cool);
+    --surface-tint-mint: var(--ma-light-tint-mint);
+    --ambient-warm: var(--ma-candy-yellow);
+    --ambient-cream: var(--ma-candy-cream);
+    --ambient-peach: var(--ma-candy-peach);
+    --ambient-rose: var(--ma-candy-pink);
+    --ambient-cool: var(--ma-candy-lavender);
+    --ambient-strength: 0.36;
+    --grain-opacity: 0.16;
+    --grain-blend: multiply;
+
+    transition:
+      --surface-canvas var(--dur-theme) var(--ease-out),
+      --surface-panel var(--dur-theme) var(--ease-out),
+      --surface-elevated var(--dur-theme) var(--ease-out),
+      --surface-inset var(--dur-theme) var(--ease-out),
+      --border-subtle var(--dur-theme) var(--ease-out),
+      --border-strong var(--dur-theme) var(--ease-out),
+      --signal-primary var(--dur-theme) var(--ease-out),
+      --signal-primary-dim var(--dur-theme) var(--ease-out),
+      --signal-positive var(--dur-theme) var(--ease-out),
+      --signal-warning var(--dur-theme) var(--ease-out),
+      --signal-danger var(--dur-theme) var(--ease-out),
+      --signal-info var(--dur-theme) var(--ease-out),
+      --ink-primary var(--dur-theme) var(--ease-out),
+      --ink-secondary var(--dur-theme) var(--ease-out),
+      --ink-muted var(--dur-theme) var(--ease-out),
+      --surface-tint-warm var(--dur-theme) var(--ease-out),
+      --surface-tint-rose var(--dur-theme) var(--ease-out),
+      --surface-tint-cool var(--dur-theme) var(--ease-out),
+      --surface-tint-mint var(--dur-theme) var(--ease-out),
+      --ambient-warm var(--dur-theme) var(--ease-out),
+      --ambient-cream var(--dur-theme) var(--ease-out),
+      --ambient-peach var(--dur-theme) var(--ease-out),
+      --ambient-rose var(--dur-theme) var(--ease-out),
+      --ambient-cool var(--dur-theme) var(--ease-out),
+      --ambient-strength var(--dur-theme) var(--ease-out);
+
+    --font-ui:
+      "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif: "PT Serif", "Iowan Old Style BT", Georgia, serif;
+    --font-mono:
+      "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+      monospace;
+    --text-xs: 0.6875rem;
+    --text-sm: 0.75rem;
+    --text-caption: 0.8125rem;
+    --text-md: 0.875rem;
+    --text-prose: 0.9375rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.5rem;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --row-height: 32px;
+    --row-height-compact: 24px;
+    --row-height-table: 56px;
+    --status-glyph-size: 8px;
+    --table-cell-x: 13px;
+    --table-cell-y: 10px;
+    --caption-gap: 16px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 40px;
+    --space-9: 48px;
+    --space-10: 64px;
+    --dur-fast: 140ms;
+    --dur-theme: 650ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :root[data-theme="dark"] {
+    --surface-canvas: var(--ma-dark-canvas);
+    --surface-panel: var(--ma-dark-panel);
+    --surface-elevated: var(--ma-dark-elevated);
+    --surface-inset: var(--ma-dark-inset);
+    --border-subtle: var(--ma-dark-border);
+    --border-strong: var(--ma-dark-border-strong);
+    --signal-primary: var(--ma-dark-primary);
+    --signal-primary-dim: var(--ma-dark-primary-dim);
+    --signal-positive: var(--ma-dark-positive);
+    --signal-warning: var(--ma-dark-warning);
+    --signal-danger: var(--ma-dark-danger);
+    --signal-info: var(--ma-dark-info);
+    --ink-primary: var(--ma-dark-ink);
+    --ink-secondary: var(--ma-dark-ink-secondary);
+    --ink-muted: var(--ma-dark-ink-muted);
+    --surface-tint-warm: var(--ma-dark-tint-warm);
+    --surface-tint-rose: var(--ma-dark-tint-rose);
+    --surface-tint-cool: var(--ma-dark-tint-cool);
+    --surface-tint-mint: var(--ma-dark-tint-mint);
+    --ambient-warm: var(--ma-dark-ambient-yellow);
+    --ambient-cream: var(--ma-dark-ambient-cream);
+    --ambient-peach: var(--ma-dark-ambient-peach);
+    --ambient-rose: var(--ma-dark-ambient-pink);
+    --ambient-cool: var(--ma-dark-ambient-lavender);
+    --ambient-strength: 0.14;
+    --grain-opacity: 0.32;
+    --grain-blend: soft-light;
+  }
+}
