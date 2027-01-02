@@ -95,7 +95,7 @@ Large accent fields need lower chroma than small badges. Metric strips, highligh
 
 The hero uses selectable HTML text and CSS stars. Keep the headline legible across viewport sizes. Respect reduced-motion preferences by disabling twinkle and scroll rotation.
 
-The footer groups navigation, evidence, and contact links. Keep the illustrative snapshot label visible while the catalog uses demo data.
+The footer groups navigation, evidence, and contact links. Keep the sourced snapshot label visible while the catalog uses the committed card snapshot.
 
 ## Copy direction
 

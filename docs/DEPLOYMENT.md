@@ -26,7 +26,7 @@ No package manager, TypeScript loader or dependency directory is needed at runti
 1. Set `ATLAS_MODE=portfolio` and `WEB_ORIGIN` to the site's HTTPS origin. Remove `DATABASE_URL`, `INGESTION_TOKEN` and `REVIEW_TOKEN` entirely. Check automatic database integrations if startup fails. No database commands are needed.
 2. Run `node src/index.mjs` from the API artifact. The default is `127.0.0.1:8787`. Set `PORT` as required. Change `HOST` only if the platform needs an internal interface accessible from its proxy.
 3. Serve the web artifact over HTTPS. Forward `/trpc/*` including query strings to the service without stripping the prefix. Keep API responses out of static caches. Configure request limits at the proxy. A separate API origin requires an HTTPS `VITE_API_URL` ending in `/trpc` at build time.
-4. Use `GET /trpc/health` for readiness. Expect HTTP 200. Confirm the frozen snapshot shows six models, the provider table has four offers and Methodology shows the synthetic walkthrough. Mutations return 403. Check a shared model URL, the preview image and the notice file.
+4. Use `GET /trpc/health` for readiness. Expect HTTP 200. Confirm the sourced snapshot shows at least 50 models, the provider table is empty until sourced offers exist, and Methodology shows the synthetic walkthrough. Mutations return 403. Check a shared model URL, the preview image and the notice file.
 
 ## Standard database mode
 

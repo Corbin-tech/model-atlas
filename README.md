@@ -2,27 +2,27 @@
 
 A portfolio project by [Corbin-tech](https://github.com/Corbin-tech).
 
-Which open-weight models fit in 20 GB of memory, and what would you give up by choosing the cheaper one? Model Atlas lets you compare hardware estimates, task costs and scores, then inspect the evidence behind individual model fields.
+Which open-weight models fit a local memory budget, and which figures still have no source? Model Atlas lists real open-weight models, shows sourced license, parameter and context figures, estimates memory from a sourced parameter count, and leaves scores and costs empty until a permitted source states them.
 
-**The demo is a frozen, illustrative snapshot.** The scores, costs and hardware estimates are examples. Check current terms and measure your own workload before choosing a model.
+**The portfolio catalog is a sourced snapshot of 68 open-weight models.** Each stated figure carries a model-card or `config.json` citation. Check current terms and measure your own workload before choosing a model.
 
-![Model Atlas in dark mode with the frozen snapshot date, six models and freshness warnings](docs/screenshots/catalog.png)
+![Model Atlas catalog with 68 sourced open-weight models](docs/screenshots/catalog.png)
 
 [Run locally](#quick-start) · [Architecture](#architecture) · [Evidence API](docs/EVIDENCE_API.md) · [Production configuration](#production-configuration)
 
 ## Try the comparison
 
-Open **Models**, choose **20 GB** under **Memory limit** and leave precision unrestricted. Two of the six demo rows remain. Qwen3 4B has the lower illustrative task cost. Mistral Small 3.1 has the higher illustrative score. Neither wins on both measures, so both appear on the cost–score frontier.
+Open **Models** to browse the sourced catalog. Filter by name, alignment, or modality. A memory or cost limit keeps rows whose memory or cost is unknown, and those cells show an **unknown** badge. Use **Hide unknown memory** or **Hide unknown cost** to drop those rows. Scores show **no score yet**. With no scores, the table sorts by name.
 
-![Light theme with the 20 GB filter, two efficient models and a 17 GB INT4 estimate for the selection](docs/screenshots/models.png)
+![Models view of the 68-model sourced catalog](docs/screenshots/models.png)
 
-Select a model name to inspect its details. Copy the address to share the view, or export the filtered rows as CSV for Excel or Google Sheets.
+Select a model name to inspect its details and card evidence. Copy the address to share the view, or export the filtered rows as CSV for Excel or Google Sheets.
 
 ## Compare provider offers
 
-**Providers** shows all four illustrative offers even when a memory filter is active. Compare input and output rates per million tokens alongside latency, throughput and the number of regions. The measurement dates describe the frozen demo.
+**Providers** stays empty in the portfolio snapshot because OpenRouter terms do not allow copying marketplace listings into this catalog. Database mode can still record connector observations when a later review approves a source.
 
-![Four illustrative provider offers with separate input and output rates, context limits and measurement dates](docs/screenshots/providers.png)
+![Providers view with no sourced marketplace offers](docs/screenshots/providers.png)
 
 ## Follow a license change
 
@@ -44,7 +44,7 @@ The walkthrough runs entirely in the browser. It makes no review requests, adds 
 flowchart TD
   UI["Vue 3 dashboard"] <-->|Typed queries| API["Fastify + tRPC"]
   UI -.-> Walk["Synthetic walkthrough · demo only"]
-  API -->|Demo or read-only portfolio| Demo["Frozen in-memory catalog"]
+  API -->|Portfolio snapshot| Demo["Sourced in-memory catalog"]
   API -->|Catalog reads and authorized reviews| Store["Drizzle ORM"]
   API -->|Authorized ingestion| Queue["pg-boss queue"]
   Queue --> Worker["Ingestion worker"]
@@ -54,7 +54,9 @@ flowchart TD
   Queue -->|Job state| DB
 ```
 
-The web app and API share TypeScript types and Zod schemas. In database mode, workers store source snapshots and observations. The catalog applies eligible reviewed fields when it reads the data. Benchmark evidence stays separate from the illustrative index.
+The web app and API share TypeScript types and Zod schemas. In database mode, workers store source snapshots and observations. The catalog applies eligible reviewed fields when it reads the data. Benchmark evidence stays separate from catalog scores.
+
+The portfolio snapshot is built by `tools/refresh-open-models.mjs`. It reads each candidate repository `README.md` and `config.json`, keeps only cards that declare Apache-2.0, MIT, BSD-2-Clause or BSD-3-Clause, and writes `apps/api/src/domain/openModels.json` plus matching observations. A figure is stored only when the card or config states it. Refreshing the snapshot needs network access to those public files.
 
 [Module boundaries and data flow](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md)
 
@@ -84,13 +86,13 @@ pnpm --filter @model-atlas/api db:seed
 pnpm dev
 ```
 
-The seed measurements remain illustrative. Connector runs are manual.
+The seed loads the sourced catalog snapshot. Connector runs are manual.
 
 ## Production configuration
 
 For a single Heroku web dyno, follow the [Heroku deployment guide](docs/HEROKU.md). The Procfile serves the portfolio and API on one origin. Use `WEB_ORIGIN` at runtime and leave both Vite URL overrides unset for this target. Run `pnpm run check:heroku` after building to verify the combined service.
 
-Choose **portfolio** for the read-only showcase. It serves six illustrative models, four offers and the synthetic walkthrough without PostgreSQL, connectors or a worker. **Standard** is the production default. It requires PostgreSQL and never substitutes demo data when the database is empty or unreachable.
+Choose **portfolio** for the read-only showcase. It serves the sourced catalog of 68 models, an empty provider table and the synthetic walkthrough without PostgreSQL, connectors or a worker. **Standard** is the production default. It requires PostgreSQL and never substitutes the portfolio snapshot when the database is empty or unreachable.
 
 Build with `pnpm run build` and verify the isolated API with `pnpm run check:portfolio`. Both production entry points force production settings. The API runs with Node alone. Serve the frontend and proxy `/trpc` to the API. Keep local environment files out of both artifacts. See the [deployment guide](docs/DEPLOYMENT.md) for the build, startup, probes and rollback steps.
 
@@ -114,9 +116,9 @@ Use a TCP URL with the `postgres://` or `postgresql://` scheme, a host and exact
 
 ### Migrations and local seeds
 
-Only standard mode needs migrations. Use `node src/db/migrate.mjs` inside the built API distribution. For local development, run `db:migrate` before starting the API. It uses the Drizzle migrator with an explicit `DATABASE_URL` and applies the production URL policy unless `NODE_ENV=development`. Drizzle Kit still handles schema generation. Migration 0003 adds review history and fetch tracking. Migration 0004 adds per-source run ordering. Stop older writers before upgrading. Keep a backup and test on a disposable database first. The health query returns 503 if the database or required schema is unavailable or the catalog has no open-weight models.
+Only standard mode needs migrations. Use `node src/db/migrate.mjs` inside the built API distribution. For local development, run `db:migrate` before starting the API. It uses the Drizzle migrator with an explicit `DATABASE_URL` and applies the production URL policy unless `NODE_ENV=development`. Drizzle Kit still handles schema generation. Migration 0003 adds review history and fetch tracking. Migration 0004 adds per-source run ordering. Migration 0005 lets unsourced scores, costs and sample counts stay empty and adds context length. Stop older writers before upgrading. Keep a backup and test on a disposable database first. The health query returns 503 if the database or required schema is unavailable or the catalog has no open-weight models.
 
-`db:seed` loads the API configuration and refuses to run in production. Development and test modes can write illustrative data. Check the destination before seeding and use a disposable local database. Older local environment files need `NODE_ENV=development` for the plain local connection.
+`db:seed` loads the API configuration and refuses to run in production. Development and test modes can write the sourced snapshot. Check the destination before seeding and use a disposable local database. Older local environment files need `NODE_ENV=development` for the plain local connection.
 
 ### Runtime and routing
 
@@ -150,7 +152,7 @@ Connector runs register the source, store immutable content-hashed snapshots, ap
 
 ### Evidence review
 
-See [Evidence API](docs/EVIDENCE_API.md) for review states and citations. Connector runs are manual. A reviewer needs a separate bearer credential. Check every URL before adding it to `PUBLIC_EVIDENCE_URLS`. Reject any URL containing secrets, including in the path. The configured set controls public responses for past and future records. The two built-in connector endpoints are separately approved in code. The ingestion host allowlist grants no public display rights.
+See [Evidence API](docs/EVIDENCE_API.md) for review states and citations. Connector runs are manual. A reviewer needs a separate bearer credential. Check every URL before adding it to `PUBLIC_EVIDENCE_URLS`. Reject any URL containing secrets, including in the path. The configured set controls public responses for past and future records. The two built-in connector endpoints and the snapshot model-card URLs are separately approved in code. The ingestion host allowlist grants no public display rights. Hugging Face Hub API bulk metadata, OpenRouter listings, the Open LLM Leaderboard dataset, gated repositories, and model cards with custom or missing licenses are not used for the shipped snapshot.
 
 On SIGINT or SIGTERM the API starts a bounded shutdown. Interrupted queue jobs can retry, so handle repeated inputs idempotently. A hard kill can delay recovery until heartbeat expiry. Logs and the database should remain private.
 
@@ -175,27 +177,27 @@ pnpm run build  # production builds
 - Semantic tokens and un-slop rules: `docs/DESIGN_SYSTEM.md`
 - Product research synthesis: `docs/RESEARCH.md`
 
-Seed benchmark numbers, niche scores, and hardware envelopes are illustrative demo measurements. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
+Catalog scores, niche scores and task costs stay empty until a permitted source states them. Memory envelopes are estimates from a sourced parameter count: `ceil(parameters × bytes/param × 1.15 + 2 GB)`, with 0.5, 1 and 2 bytes per parameter for INT4, INT8 and BF16. Rows without a sourced parameter count have no estimate. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
 
 ## Compare local setups
 
-In **Models**, set a memory limit and precision, then cap the illustrative cost per task. For example, the six-row demo narrows to two models at 20 GB with any precision. Selecting BF16 leaves one. The filter checks estimated memory at the chosen precision. Example GPU configurations may have extra capacity. Longer contexts and runtime overhead can change actual requirements.
+In **Models**, set a memory limit and precision, then cap cost per task. Unknown memory or cost stays visible and is marked unknown. Turn on **Hide unknown memory** or **Hide unknown cost** to drop those rows. A 20 GB limit keeps models whose estimated INT4, INT8 or BF16 envelope fits, plus models with no estimate unless unknown memory is hidden.
 
 Select a model in the list beside the D3 chart to inspect its setup, sample size and evidence date. Circles show efficient models within the filtered set. A diamond means another model costs no more and scores at least as high, with a strict improvement on one dimension. Exact ties share status. The stepped line follows the best available score as the budget increases. The score axis adjusts to the selection.
 
-**Export CSV** saves the filtered rows locally for Excel or Google Sheets. Each row carries its demo label, benchmark version, cost, score, hardware estimate, efficiency and evidence flags. With any precision selected, the export uses the smallest available estimate. A missing estimate stays blank. The exporter quotes text and prefixes formula-like strings with an apostrophe.
+**Export CSV** saves the filtered rows locally for Excel or Google Sheets. Each row carries its catalog label, benchmark version, cost, score, hardware estimate, efficiency and evidence flags. With any precision selected, the export uses the smallest available estimate. A missing estimate stays blank. The exporter quotes text and prefixes formula-like strings with an apostrophe.
 
 To independently check the efficiency labels on an unmodified export, run the optional Python 3 standard-library audit from the project root.
 
 ```bash
-python3 tools/audit_comparison.py ~/Downloads/atlas-illustrative-comparison.csv
+python3 tools/audit_comparison.py ~/Downloads/atlas-catalog-comparison.csv
 ```
 
-The audit compares each row against all others in an in-memory SQLite database. It exits with an error on a mismatch. The browser uses a sorted scan for the same decision. This check verifies the comparison math only. All demo measurements remain illustrative.
+The audit compares each row against all others in an in-memory SQLite database. It exits with an error on a mismatch. The browser uses a sorted scan for the same decision. This check verifies the comparison math only.
 
 ## Demo and link previews
 
-The standalone catalog is a frozen illustrative snapshot. Generation time is separate from each measurement date. The empty evidence register is intentional in this mode. The database overview distinguishes first storage, latest successful fetch and the last confirmation of a particular observation. The model dialog keeps source reviews separate from scores and provider offers. The observation total is the sum of the source registry counts. Changes have no total in this contract.
+The standalone catalog is a sourced snapshot. Generation time is separate from each card fetch date. Portfolio mode serves model-card observations for the snapshot. The database overview distinguishes first storage, latest successful fetch and the last confirmation of a particular observation. The model dialog keeps source reviews separate from scores and provider offers. The observation total is the sum of the source registry counts. Changes have no total in this contract.
 
 The web build includes a 1200 × 630 social image. The Heroku entry point sets absolute preview URLs from its configured HTTPS origin. For separate static hosting, set `VITE_PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash at build time. This converts the local image paths into absolute URLs for social previews. The app and image assume root hosting. Check the published metadata and image response before sharing. The footer links to the creator’s GitHub and LinkedIn profiles.
 

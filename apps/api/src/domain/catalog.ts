@@ -3,7 +3,7 @@ import type {
   ProviderOffer,
   ReleasePoint,
 } from "@model-atlas/shared";
-import { demoCatalog } from "./demoCatalog";
+import { openCatalog } from "./openCatalog";
 
 export interface CatalogReader {
   readonly isDemo?: boolean;
@@ -42,6 +42,6 @@ export function creatorProgress(releases: ReleasePoint[]): ReleasePoint[] {
 export class StaticCatalogReader implements CatalogReader {
   readonly isDemo = true;
   snapshot(): Promise<CatalogSnapshot> {
-    return Promise.resolve(demoCatalog());
+    return Promise.resolve(openCatalog());
   }
 }

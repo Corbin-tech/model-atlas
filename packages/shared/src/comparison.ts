@@ -31,43 +31,60 @@ export function filterModels(
   });
 }
 
+export interface ShortlistOptions {
+  hideUnknownMemory?: boolean;
+  hideUnknownCost?: boolean;
+}
+
 export function shortlist(
   models: ModelSummary[],
   precision: string,
   memory: number,
   budget: number,
+  options: ShortlistOptions = {},
 ) {
-  return models.filter(
-    (model) =>
-      model.costPerTaskUsd <= budget &&
-      ((precision === "any" && memory === Infinity) ||
-        model.hardwareRequirements.some(
-          (row) =>
-            (precision === "any" || row.precision === precision) &&
-            row.memoryGb <= memory,
-        )),
-  );
+  return models.filter((model) => {
+    if (budget !== Infinity) {
+      if (model.costPerTaskUsd === null) {
+        if (options.hideUnknownCost) return false;
+      } else if (model.costPerTaskUsd > budget) {
+        return false;
+      }
+    }
+    if (precision === "any" && memory === Infinity) return true;
+    if (model.hardwareRequirements.length === 0)
+      return options.hideUnknownMemory !== true;
+    return model.hardwareRequirements.some(
+      (row) =>
+        (precision === "any" || row.precision === precision) &&
+        row.memoryGb <= memory,
+    );
+  });
 }
 
 export function paretoFrontier(models: ModelSummary[]): ModelSummary[] {
+  // Models without a sourced cost and score cannot enter the frontier.
+  const scored = models.filter(
+    (model) =>
+      model.costPerTaskUsd !== null && model.intelligenceIndex !== null,
+  );
   // Visit the strongest at each price first. Keep every exact tie.
   let bestScore = -Infinity;
   let bestCost = Infinity;
-  return [...models]
+  return [...scored]
     .sort(
       (a, b) =>
-        a.costPerTaskUsd - b.costPerTaskUsd ||
-        b.intelligenceIndex - a.intelligenceIndex,
+        (a.costPerTaskUsd ?? 0) - (b.costPerTaskUsd ?? 0) ||
+        (b.intelligenceIndex ?? 0) - (a.intelligenceIndex ?? 0),
     )
     .filter((model) => {
-      if (model.intelligenceIndex > bestScore) {
-        bestScore = model.intelligenceIndex;
-        bestCost = model.costPerTaskUsd;
+      const score = model.intelligenceIndex ?? -Infinity;
+      const cost = model.costPerTaskUsd ?? Infinity;
+      if (score > bestScore) {
+        bestScore = score;
+        bestCost = cost;
         return true;
       }
-      return (
-        model.intelligenceIndex === bestScore &&
-        model.costPerTaskUsd === bestCost
-      );
+      return score === bestScore && cost === bestCost;
     });
 }

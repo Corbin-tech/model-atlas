@@ -8,7 +8,7 @@ import { createDatabase } from "../src/db/client";
 import { insertEvidence } from "../src/db/evidence";
 import { PostgresEvidenceReader } from "../src/db/evidenceReader";
 import { models } from "../src/db/schema";
-import { demoCatalog } from "../src/domain/demoCatalog";
+import { openCatalog } from "../src/domain/openCatalog";
 
 // Opt-in: set this to an empty database whose name ends in "_test".
 const databaseUrl = process.env["ATLAS_TEST_DATABASE_URL"];
@@ -17,7 +17,7 @@ describe.skipIf(!databaseUrl)("evidence storage in PostgreSQL", () => {
   const { db, pool } = createDatabase(databaseUrl ?? "");
   const evidence = new PostgresEvidenceReader(db);
   const catalog = new PostgresCatalogReader(db);
-  const demo = demoCatalog().models[0]!;
+  const demo = openCatalog().models[0]!;
   const repo = demo.huggingFaceId;
 
   function hub(...rows: { id: string; tags: string[]; sha?: string }[]) {

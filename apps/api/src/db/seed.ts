@@ -1,17 +1,17 @@
 import { config } from "../config";
-import { demoCatalog } from "../domain/demoCatalog";
+import { openCatalog } from "../domain/openCatalog";
 import { createDatabase } from "./client";
 import { modelReleases, models, providerOffers } from "./schema";
 
 async function seed(): Promise<void> {
   if (config.NODE_ENV === "production")
     throw new Error(
-      "db:seed writes illustrative demo data; set NODE_ENV=development for a local database",
+      "db:seed writes the sourced catalog snapshot; set NODE_ENV=development for a local database",
     );
   if (!config.DATABASE_URL)
     throw new Error("DATABASE_URL is required to seed Postgres");
   const { db, pool } = createDatabase(config.DATABASE_URL);
-  const snapshot = demoCatalog();
+  const snapshot = openCatalog();
   await db
     .insert(models)
     .values(

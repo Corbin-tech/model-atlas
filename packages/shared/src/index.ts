@@ -74,17 +74,18 @@ export const modelSummarySchema = z.object({
   license: z.string().min(1),
   alignment: alignmentSchema,
   parameterCountBillion: z.number().positive().nullable(),
+  contextWindowTokens: z.number().int().positive().nullable(),
   hardwareRequirements: z.array(hardwareRequirementSchema),
   nicheFits: z.array(nicheFitSchema),
-  intelligenceIndex: z.number().min(0).max(100),
-  codingIndex: z.number().min(0).max(100),
-  safetyIndex: z.number().min(0).max(100),
-  cyberIndex: z.number().min(0).max(100),
-  decisionIndex: z.number().min(0).max(100),
-  costPerTaskUsd: z.number().nonnegative(),
-  timePerTaskMinutes: z.number().nonnegative(),
-  outputTokensPerTask: z.number().int().positive(),
-  sampleCount: z.number().int().positive(),
+  intelligenceIndex: z.number().min(0).max(100).nullable(),
+  codingIndex: z.number().min(0).max(100).nullable(),
+  safetyIndex: z.number().min(0).max(100).nullable(),
+  cyberIndex: z.number().min(0).max(100).nullable(),
+  decisionIndex: z.number().min(0).max(100).nullable(),
+  costPerTaskUsd: z.number().nonnegative().nullable(),
+  timePerTaskMinutes: z.number().nonnegative().nullable(),
+  outputTokensPerTask: z.number().int().positive().nullable(),
+  sampleCount: z.number().int().positive().nullable(),
   measuredAt: z.iso.datetime(),
   staleAfter: z.iso.datetime(),
 });
@@ -132,8 +133,14 @@ export const modelFilterSchema = z.object({
 });
 export type ModelFilter = z.input<typeof modelFilterSchema>;
 
+export function isKnownNumber(
+  value: number | null | undefined,
+): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
 export function isLowSample(model: Pick<ModelSummary, "sampleCount">): boolean {
-  return model.sampleCount < 30;
+  return isKnownNumber(model.sampleCount) && model.sampleCount < 30;
 }
 
 export function minimumHardwareRequirement(
@@ -190,21 +197,25 @@ export function nicheLeaders(
 export function costPerIntelligencePoint(
   model: Pick<ModelSummary, "costPerTaskUsd" | "intelligenceIndex">,
 ): number {
-  if (model.intelligenceIndex === 0) return Number.POSITIVE_INFINITY;
+  if (
+    !isKnownNumber(model.costPerTaskUsd) ||
+    !isKnownNumber(model.intelligenceIndex) ||
+    model.intelligenceIndex === 0
+  )
+    return Number.POSITIVE_INFINITY;
   return model.costPerTaskUsd / model.intelligenceIndex;
 }
 
 export { filterModels, paretoFrontier, shortlist } from "./comparison";
+export {
+  estimateHardwareRequirements,
+  hardwareEstimateFormula,
+  hardwareEstimateSummary,
+} from "./hardwareEstimate";
 export * from "./evidence";
 
 export const intelligenceBenchmark: BenchmarkVersion = {
   name: "Atlas Intelligence Index",
-  version: "0.1-demo",
-  evaluations: [
-    "reasoning-briefcase-demo",
-    "terminal-workflow-demo",
-    "frontier-code-demo",
-    "knowledge-audit-demo",
-    "science-operations-demo",
-  ],
+  version: "unscored",
+  evaluations: ["no-approved-composite-score"],
 };

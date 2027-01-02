@@ -23,7 +23,7 @@ export interface Order {
   key: SortKey;
   descending: boolean;
 }
-export const defaultOrder: Order = { key: "intelligence", descending: true };
+export const defaultOrder: Order = { key: "name", descending: false };
 
 export function parseOrder(raw: string | null): Order {
   const key = raw?.replace(/^-/, "");
@@ -44,27 +44,41 @@ export function orderedModels(
       case "alignment":
         return m.alignment;
       case "intelligence":
-        return m.intelligenceIndex;
+        return m.intelligenceIndex ?? undefined;
       case "cyber":
-        return m.cyberIndex;
+        return m.cyberIndex ?? undefined;
       case "coding":
-        return m.codingIndex;
+        return m.codingIndex ?? undefined;
       case "safety":
-        return m.safetyIndex;
+        return m.safetyIndex ?? undefined;
       case "decision":
-        return m.decisionIndex;
+        return m.decisionIndex ?? undefined;
       case "time":
-        return m.timePerTaskMinutes;
+        return m.timePerTaskMinutes ?? undefined;
       case "country":
         return m.country === "unreviewed" ? undefined : m.country;
       case "cost":
-        return m.costPerTaskUsd;
+        return m.costPerTaskUsd ?? undefined;
       case "memory":
         return minimumHardwareRequirement(m, precision)?.memoryGb;
       case "measured":
         return Date.parse(m.measuredAt);
     }
   }
+  const scored = models.some((model) => value(model) !== undefined);
+  const fallback =
+    !scored &&
+    [
+      "intelligence",
+      "cyber",
+      "coding",
+      "safety",
+      "decision",
+      "cost",
+      "time",
+    ].includes(order.key);
+  if (fallback)
+    return [...models].sort((a, b) => a.name.localeCompare(b.name, "en"));
   return [...models].sort((a, b) => {
     const x = value(a),
       y = value(b);

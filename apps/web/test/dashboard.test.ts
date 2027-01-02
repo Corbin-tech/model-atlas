@@ -3,7 +3,7 @@ import { intelligenceBenchmark } from "@model-atlas/shared";
 
 describe("dashboard contracts", () => {
   it("ships a versioned benchmark contract", () => {
-    expect(intelligenceBenchmark.version).toContain("demo");
-    expect(intelligenceBenchmark.evaluations.length).toBeGreaterThan(3);
+    expect(intelligenceBenchmark.version).toBe("unscored");
+    expect(intelligenceBenchmark.evaluations.length).toBeGreaterThan(0);
   });
 });

@@ -38,6 +38,7 @@ function toModel(row: ModelRow): ModelSummary {
     license: row.license ?? "unreviewed",
     alignment: alignmentSchema.parse(row.alignment ?? "unknown"),
     parameterCountBillion: row.parameterCountBillion,
+    contextWindowTokens: row.contextWindowTokens,
     hardwareRequirements: hardwareRequirementsSchema.parse(
       row.hardwareRequirements ?? [],
     ),

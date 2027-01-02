@@ -11,7 +11,8 @@ import { PostgresCatalogReader } from "./db/catalog";
 import { rootError } from "./db/errors";
 import { PostgresEvidenceReader } from "./db/evidenceReader";
 import { StaticCatalogReader, type CatalogReader } from "./domain/catalog";
-import { EmptyEvidenceReader, type EvidenceReader } from "./domain/evidence";
+import { type EvidenceReader } from "./domain/evidence";
+import { StaticEvidenceReader } from "./domain/staticEvidence";
 import { NullJobQueue, PgBossQueue, type JobQueue } from "./queue/boss";
 import { createConnectorIngestionHandler } from "./queue/connectorWorker";
 import { createIngestionHandler } from "./queue/ingestWorker";
@@ -28,12 +29,11 @@ async function compose(): Promise<{
     const catalog = new StaticCatalogReader();
     return {
       catalog,
-      evidence: new EmptyEvidenceReader(),
+      evidence: new StaticEvidenceReader(),
       jobs: new NullJobQueue(),
       ready: async () => {
         const snapshot = await catalog.snapshot();
-        if (!snapshot.models.length || !snapshot.providers.length)
-          throw new Error("Missing illustrative catalog");
+        if (!snapshot.models.length) throw new Error("Missing catalog");
       },
       closeDatabase: () => Promise.resolve(),
     };

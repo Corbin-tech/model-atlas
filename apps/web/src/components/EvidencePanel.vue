@@ -35,8 +35,8 @@ import {
         "
         class="ma-copy"
       >
-        No connector records returned. The standalone demo has no connected
-        sources. Its illustrative measurements have no supporting observations.
+        No connector records returned. Card observations appear after the
+        catalog snapshot is loaded.
       </p>
       <p v-else class="ma-copy">
         Connector records are separate from model scores. Confidence describes

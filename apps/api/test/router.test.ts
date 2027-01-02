@@ -1,6 +1,7 @@
 import { vi, afterEach, describe, expect, it } from "vitest";
 import { StaticCatalogReader } from "../src/domain/catalog";
 import { EmptyEvidenceReader } from "../src/domain/evidence";
+import { StaticEvidenceReader } from "../src/domain/staticEvidence";
 import { NullJobQueue } from "../src/queue/boss";
 import {
   appRouter,
@@ -12,7 +13,7 @@ import { observationFixture } from "./fixtures";
 function caller(changes: Partial<TrpcContext> = {}) {
   return createCallerFactory(appRouter)({
     catalog: new StaticCatalogReader(),
-    evidence: new EmptyEvidenceReader(),
+    evidence: new StaticEvidenceReader(),
     jobs: new NullJobQueue(),
     ingestionAuthorized: true,
     reviewAuthorized: false,
@@ -26,15 +27,15 @@ describe("catalog router", () => {
   });
   it("returns filtered models with benchmark metadata", async () => {
     const result = await caller().models({
-      alignment: "aligned",
+      alignment: "unknown",
       modality: "all",
     });
     expect(result.models.length).toBeGreaterThan(0);
     expect(result.models.every((model) => model.openWeights)).toBe(true);
-    expect(result.models.every((model) => model.alignment === "aligned")).toBe(
+    expect(result.models.every((model) => model.alignment === "unknown")).toBe(
       true,
     );
-    expect(result.benchmark.version).toContain("demo");
+    expect(result.benchmark.version).toBe("unscored");
   });
 
   it("rejects an unknown model detail slug", async () => {
@@ -45,7 +46,7 @@ describe("catalog router", () => {
 
   it("returns an explicit empty evidence overview without Postgres", async () => {
     const result = await caller().evidence();
-    expect(result.sources).toEqual([]);
+    expect(result.sources[0]?.key).toBe("model-card");
     expect(result.changes).toEqual([]);
   });
 
@@ -69,14 +70,17 @@ describe("catalog router", () => {
   });
 
   it("explains that demo values have no evidence", async () => {
-    const detail = await caller().modelEvidence({ slug: "qwen3-4b-instruct" });
+    const detail = await caller().modelEvidence({
+      slug: "qwen-qwen3-4b-instruct-2507",
+    });
     expect(detail.fields.map((field) => field.state)).toEqual([
+      "pending_review",
       "no_evidence",
-      "no_evidence",
-      "no_evidence",
+      "pending_review",
     ]);
     expect(detail.marketplaceListings).toEqual([]);
     expect(detail.benchmarks).toEqual([]);
+    expect(detail.observations.length).toBeGreaterThan(0);
   });
 
   it("returns linked evidence with its provenance", async () => {
@@ -84,7 +88,7 @@ describe("catalog router", () => {
     evidence.forModel = () =>
       Promise.resolve({ observations: [observationFixture()], benchmarks: [] });
     const detail = await caller({ evidence }).modelEvidence({
-      slug: "qwen3-4b-instruct",
+      slug: "qwen-qwen3-4b-instruct-2507",
     });
     expect(detail.observations[0]).toMatchObject({
       reviewState: "unreviewed",
@@ -128,12 +132,12 @@ describe("read-only portfolio", () => {
     reviewAuthorized: true,
     ingestionAuthorized: true,
   });
-  it("serves the frozen catalog without synthetic connector rows", async () => {
+  it("serves the sourced catalog without synthetic connector rows", async () => {
     const snapshot = await demo.snapshot();
     expect(snapshot.isDemo).toBe(true);
-    expect(snapshot.models).toHaveLength(6);
-    expect(snapshot.providers).toHaveLength(4);
-    expect((await demo.evidence()).observations).toEqual([]);
+    expect(snapshot.models.length).toBeGreaterThanOrEqual(50);
+    expect(snapshot.providers).toHaveLength(0);
+    expect((await demo.evidence()).observations.length).toBeGreaterThan(0);
   });
   it("blocks every mutation even with both authorization flags", async () => {
     for (const request of [

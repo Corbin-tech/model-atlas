@@ -19,7 +19,7 @@ const leaders = computed(() => nicheLeaders(props.models, props.precision));
 <template>
   <div class="ma-card-body">
     <p class="ma-copy ma-niche-copy">
-      Highest illustrative scores among the filtered models. Alignment labels
+      Highest sourced niche scores among the filtered models. Alignment labels
       describe model variants and imply no safety endorsement.
     </p>
     <div v-if="leaders.length" class="ma-niche-list">
