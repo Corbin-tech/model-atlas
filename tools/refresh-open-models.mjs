@@ -172,7 +172,7 @@ for (const id of candidates) {
       config = null;
     }
   }
-  const facts = parseModelCard(readme, config);
+  const facts = parseModelCard(readme, config, id);
   if (!isPermissiveLicense(facts.license) || !facts.modality) {
     skipped.push({
       id,
