@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import {
   cpSync,
   readFileSync,
@@ -8,27 +7,27 @@ import {
 } from "node:fs";
 import process from "node:process";
 import { join, resolve } from "node:path";
+import { build } from "esbuild";
 
 // Both entry points run from dist alone. Keep ESM for migration paths and
 // provide require for CommonJS dependencies that load Node built-ins.
 process.chdir(import.meta.dirname);
 rmSync("dist", { recursive: true, force: true });
-execFileSync(
-  "esbuild",
-  [
-    "src/index.ts",
-    "src/db/migrate.ts",
-    "--outdir=dist/src",
-    "--format=esm",
-    "--platform=node",
-    "--bundle",
-    "--target=node24",
-    "--out-extension:.js=.mjs",
-    "--metafile=dist/inputs.json",
-    `--banner:js=import {createRequire as atlasRequire} from 'node:module';const require=atlasRequire(import.meta.url);process.env.NODE_ENV='production';`,
-  ],
-  { stdio: "inherit" },
-);
+// Call the JS API so Windows does not need to resolve the esbuild.cmd shim.
+const bundled = await build({
+  entryPoints: ["src/index.ts", "src/db/migrate.ts"],
+  outdir: "dist/src",
+  format: "esm",
+  platform: "node",
+  bundle: true,
+  target: "node24",
+  outExtension: { ".js": ".mjs" },
+  metafile: true,
+  banner: {
+    js: "import {createRequire as atlasRequire} from 'node:module';const require=atlasRequire(import.meta.url);process.env.NODE_ENV='production';",
+  },
+});
+writeFileSync("dist/inputs.json", JSON.stringify(bundled.metafile));
 cpSync("drizzle", "dist/drizzle", {
   recursive: true,
   filter: (path) =>

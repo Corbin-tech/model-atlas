@@ -108,11 +108,11 @@ async function main(): Promise<void> {
     await closeDatabase();
   });
   let stopping = false;
-  const stop = (signal: NodeJS.Signals) => {
-    // A terminal and a parent process can both send the same signal.
+  const stop = (reason: string) => {
+    // A terminal and a parent process can both ask for the same stop.
     if (stopping) return;
     stopping = true;
-    app.log.info(`${signal} received, stopping`);
+    app.log.info(`${reason} received, stopping`);
     // Exit in any case before a platform with a 10-second limit kills us.
     setTimeout(() => process.exit(1), 9_000).unref();
     app.close().then(
@@ -125,6 +125,15 @@ async function main(): Promise<void> {
   };
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);
+  // Windows delivers Ctrl+Break as SIGBREAK. SIGTERM cannot be caught there.
+  if (process.platform === "win32") process.on("SIGBREAK", stop);
+  // Parent processes on Windows cannot send a catchable SIGTERM, so an IPC
+  // channel can request the same shutdown steps.
+  if (typeof process.send === "function") {
+    process.on("message", (message: unknown) => {
+      if (message === "shutdown") stop("shutdown");
+    });
+  }
   await app.listen({ port: config.PORT, host: config.HOST });
 }
 
