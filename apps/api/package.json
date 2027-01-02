@@ -7,6 +7,22 @@
     "./router": {
       "types": "./src/trpc/router.ts",
       "default": "./src/trpc/router.ts"
+    },
+    "./open-catalog": {
+      "types": "./src/domain/openCatalog.ts",
+      "default": "./src/domain/openCatalog.ts"
+    },
+    "./static-evidence": {
+      "types": "./src/domain/staticEvidence.ts",
+      "default": "./src/domain/staticEvidence.ts"
+    },
+    "./catalog-helpers": {
+      "types": "./src/domain/catalog.ts",
+      "default": "./src/domain/catalog.ts"
+    },
+    "./catalog-evidence": {
+      "types": "./src/domain/catalogEvidence.ts",
+      "default": "./src/domain/catalogEvidence.ts"
     }
   },
   "scripts": {

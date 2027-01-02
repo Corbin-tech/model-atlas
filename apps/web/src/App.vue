@@ -5,6 +5,7 @@ import SiteFooter from "./components/SiteFooter.vue";
 import UiButton from "./ui/UiButton.vue";
 import { useDashboardSection } from "./composables/useDashboardSection";
 import { useTheme } from "./composables/useTheme";
+import { publicAsset } from "./publicAsset";
 import ModelsDashboard from "./views/ModelsDashboard.vue";
 
 const { mode, resolvedTheme, cycleMode } = useTheme();
@@ -49,12 +50,16 @@ onBeforeUnmount(() => {
           <div class="ma-mark" aria-hidden="true">
             <img
               class="ma-mark-image ma-mark-image--dark"
-              src="/atlas-mark-dark.png"
+              :src="publicAsset('atlas-mark-dark.png')"
+              width="184"
+              height="256"
               alt=""
             />
             <img
               class="ma-mark-image ma-mark-image--light"
-              src="/atlas-mark-light.png"
+              :src="publicAsset('atlas-mark-light.png')"
+              width="166"
+              height="256"
               alt=""
             />
           </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { publicAsset } from "../publicAsset";
 import UiButton from "../ui/UiButton.vue";
 
 const emit = defineEmits<{
@@ -47,12 +48,16 @@ function openDisclosure(): void {
             <div class="ma-footer-mark" aria-hidden="true">
               <img
                 class="ma-mark-image ma-mark-image--dark"
-                src="/atlas-mark-dark.png"
+                :src="publicAsset('atlas-mark-dark.png')"
+                width="184"
+                height="256"
                 alt=""
               />
               <img
                 class="ma-mark-image ma-mark-image--light"
-                src="/atlas-mark-light.png"
+                :src="publicAsset('atlas-mark-light.png')"
+                width="166"
+                height="256"
                 alt=""
               />
             </div>
