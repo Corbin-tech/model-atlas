@@ -116,9 +116,9 @@ try {
   }
   const snapshot = await get("snapshot");
   assert.equal(snapshot.isDemo, true);
-  assert.equal(snapshot.models.length, 6);
-  assert.equal(snapshot.providers.length, 4);
-  assert.equal((await get("evidence")).observations.length, 0);
+  assert.ok(snapshot.models.length >= 50);
+  assert.equal(snapshot.providers.length, 0);
+  assert.ok((await get("evidence")).observations.length > 0);
   for (const method of [
     "enqueueIngestion",
     "enqueueConnectorRun",

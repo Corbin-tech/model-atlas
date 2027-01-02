@@ -4,10 +4,10 @@ import {
   withReviewedEvidence,
   type GateObservation,
 } from "../src/domain/catalogEvidence";
-import { demoCatalog } from "../src/domain/demoCatalog";
+import { openCatalog } from "../src/domain/openCatalog";
 import { observationFixture } from "./fixtures";
 
-const model = demoCatalog().models[0]!;
+const model = openCatalog().models[0]!;
 const now = new Date("2026-12-20T00:00:00.000Z");
 
 function reading(changes: Partial<GateObservation> = {}): GateObservation {
@@ -31,11 +31,12 @@ function license(...newestFirst: GateObservation[]) {
 }
 
 describe("catalog evidence gate", () => {
-  it("reports demo values as not backed by evidence", () => {
-    for (const row of demoCatalog().evidence)
-      expect(row.fields.every((field) => field.state === "no_evidence")).toBe(
-        true,
+  it("keeps snapshot figures pending review until a reviewer approves them", () => {
+    for (const row of openCatalog().evidence) {
+      expect(row.fields.find((field) => field.field === "license")?.state).toBe(
+        "pending_review",
       );
+    }
   });
 
   it("never applies an unreviewed reading", () => {
@@ -58,6 +59,29 @@ describe("catalog evidence gate", () => {
     expect(
       license(reading({ reviewState: "approved", subjectKey: "other/repo" })),
     ).toMatchObject({ served: model.license, state: "no_evidence" });
+  });
+
+  it("applies approved alignment and parameter readings", () => {
+    const { model: served } = withReviewedEvidence(
+      model,
+      [
+        reading({
+          metric: "huggingface.alignment",
+          value: "aligned",
+          confidence: 0.8,
+          reviewState: "approved",
+        }),
+        reading({
+          metric: "huggingface.parameters",
+          value: { totalBillion: 7 },
+          confidence: 0.8,
+          reviewState: "approved",
+        }),
+      ],
+      now,
+    );
+    expect(served.alignment).toBe("aligned");
+    expect(served.parameterCountBillion).toBe(7);
   });
 
   it("does not let an approval promote a guess from the name", () => {

@@ -34,6 +34,13 @@ describe("citation privacy", () => {
     try {
       expect(publicCitation(url)).toBe(url);
       expect(publicCitation(url + "/internal")).toBeNull();
+      expect(
+        publicCitation(
+          "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/main/README.md",
+        ),
+      ).toBe(
+        "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/main/README.md",
+      );
     } finally {
       vi.unstubAllEnvs();
     }

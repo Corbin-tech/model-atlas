@@ -6,7 +6,7 @@ import type { Database } from "../src/db/client";
 import { insertEvidence } from "../src/db/evidence";
 import { PostgresEvidenceReader } from "../src/db/evidenceReader";
 import { models } from "../src/db/schema";
-import { demoCatalog } from "../src/domain/demoCatalog";
+import { openCatalog } from "../src/domain/openCatalog";
 import { NullJobQueue } from "../src/queue/boss";
 import { appRouter, createCallerFactory } from "../src/trpc/router";
 
@@ -26,7 +26,7 @@ export function regressionChecks(db: Database) {
     });
   const pub = client(false);
   const admin = client(true);
-  const sample = required(demoCatalog().models[0]);
+  const sample = required(openCatalog().models[0]);
   const slug = "review-test";
   const repo = "test/checked";
   const detail = () => pub.modelEvidence({ slug });
