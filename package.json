@@ -11,7 +11,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "rules": "node tools/check-rules.mjs",
-    "test": "pnpm -r test",
+    "test": "node --test tools/*.test.mjs && pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "check:portfolio": "node tools/check-portfolio.mjs",
     "check:heroku": "node tools/check-portfolio.mjs --heroku"
