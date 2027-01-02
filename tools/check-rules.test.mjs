@@ -93,7 +93,7 @@ describe("walker", () => {
     assert.ok(styles.length > 0);
   });
 
-  it("skips node_modules, dist, coverage, and .git", () => {
+  it("skips node_modules, dist, dist-static, coverage, and .git", () => {
     const root = tempDir();
     writeTree(root, {
       "src/keep.ts": "export const keep = 1;\n",
@@ -101,6 +101,7 @@ describe("walker", () => {
       "src/keep.css": "body { color: var(--ink); }\n",
       "node_modules/pkg/skip.ts": "export const skip = 1;\n",
       "dist/skip.ts": "export const skip = 1;\n",
+      "dist-static/skip.ts": "export const skip = 1;\n",
       "coverage/skip.ts": "export const skip = 1;\n",
       ".git/skip.ts": "export const skip = 1;\n",
       "src/readme.md": "ignore\n",

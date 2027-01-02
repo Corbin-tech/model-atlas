@@ -14,7 +14,7 @@ Atlas is a strict TypeScript monorepo. Fastify serves tRPC, Drizzle owns Postgre
 | `apps/api/src/trpc`       | Zod-validated procedures that compose domain services                 | shared, domain           |
 | `apps/api/src/index.ts`   | Fastify composition root, CORS, adapter registration                  | all API layers           |
 | `apps/web/src/ui`         | Accessible Reka UI wrappers and tokenized primitives                  | Reka only                |
-| `apps/web/src/api`        | One typed tRPC client factory                                         | API router type          |
+| `apps/web/src/api`        | Typed tRPC client, or the baked static catalog in snapshot builds     | API router type, domain  |
 | `apps/web/src/views`      | Screens composed from UI primitives and typed data                    | ui, api, components      |
 | `apps/web/src/components` | D3-backed data visualization and domain presentation                  | shared types, tokens, D3 |
 

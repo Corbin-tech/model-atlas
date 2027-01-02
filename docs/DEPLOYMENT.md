@@ -2,6 +2,8 @@
 
 For the single-dyno portfolio, use [Heroku hosting](HEROKU.md) instead of the split hosting instructions below. Heroku serves both artifacts together and sets preview URLs at startup.
 
+For a zero-cost public snapshot, use GitHub Pages. Enable **Settings → Pages → Source: GitHub Actions**, then let the Pages workflow build `apps/web/dist-static` with base path `/model-atlas/`. That artifact contains the sourced catalog and does not need the API, Postgres or a paid host. The expected URL is `https://corbin-tech.github.io/model-atlas/` once Pages is enabled.
+
 ## Build two artifacts for separate hosting
 
 Use Node.js 26 and pnpm 12.28.0 in a clean Linux or macOS workspace with the locked build dependencies available. The API targets Node 24. Set `VITE_PUBLIC_ORIGIN` to the approved HTTPS site origin without a path or trailing slash before building. Default routing assumes the web app lives at the site root and the API uses the same origin. Never expose credentials through Vite variables.

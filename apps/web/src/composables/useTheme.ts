@@ -1,4 +1,5 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { publicAsset } from "../publicAsset";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -29,7 +30,7 @@ export function useTheme() {
       .querySelectorAll<HTMLLinkElement>("link[data-icon-size]")
       .forEach((link) => {
         const size = link.dataset["iconSize"];
-        link.href = `/favicon-${resolvedTheme.value}-${size}.png`;
+        link.href = publicAsset(`favicon-${resolvedTheme.value}-${size}.png`);
       });
   }
 

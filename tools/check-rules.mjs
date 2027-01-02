@@ -6,7 +6,13 @@ import { pathToFileURL } from "node:url";
 
 const failures = [];
 const MAX_SOURCE_LINES = 300;
-const SKIP_DIRECTORIES = new Set(["node_modules", "dist", "coverage", ".git"]);
+const SKIP_DIRECTORIES = new Set([
+  "node_modules",
+  "dist",
+  "dist-static",
+  "coverage",
+  ".git",
+]);
 const defaultFs = { readdirSync };
 
 function fail(path, line, rule, message) {

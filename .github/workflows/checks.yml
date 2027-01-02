@@ -49,3 +49,5 @@ jobs:
       - run: pnpm run build
       - run: pnpm run check:portfolio
       - run: pnpm run check:heroku
+      - name: Build the static catalog snapshot
+        run: pnpm run check:static

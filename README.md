@@ -8,7 +8,25 @@ Which open-weight models fit a local memory budget, and which figures still have
 
 ![Model Atlas catalog with 68 sourced open-weight models](docs/screenshots/catalog.png)
 
-[Run locally](#quick-start) · [Architecture](#architecture) · [Evidence API](docs/EVIDENCE_API.md) · [Production configuration](#production-configuration)
+[Live site](#live-site) · [Run locally](#quick-start) · [Architecture](#architecture) · [Evidence API](docs/EVIDENCE_API.md) · [Production configuration](#production-configuration)
+
+## Live site
+
+The sourced catalog snapshot is prepared for GitHub Pages at [https://corbin-tech.github.io/model-atlas/](https://corbin-tech.github.io/model-atlas/). That address goes live once Pages is enabled for this repository.
+
+One-time repository setting: **Settings → Pages → Source: GitHub Actions**. No paid host, dyno, database or extra CI service is required. After that setting is saved, a push to `main` or a manual run of the [Pages workflow](.github/workflows/pages.yml) publishes `apps/web/dist-static`. Pull requests build the same snapshot and do not deploy it.
+
+The Pages build uses the project-site base path `/model-atlas/`. Catalog JSON is baked into the web bundle, so the published site needs neither Postgres nor the API. Query-string deep links such as `?model=` stay on `/model-atlas/`. `404.html` is the history-mode fallback for unknown paths under that prefix.
+
+To reproduce the snapshot locally, without `DATABASE_URL` or any other database variable:
+
+```bash
+pnpm install
+pnpm run build:static
+pnpm run check:static
+```
+
+`pnpm run check:static` rebuilds the snapshot, then confirms the output contains the catalog, asset URLs use `/model-atlas/`, and the bundle does not call `/trpc`. Serve that directory locally with `node tools/serve-static.mjs` and open `http://127.0.0.1:4173/model-atlas/`.
 
 ## Try the comparison
 
@@ -168,7 +186,7 @@ Database tests are opt-in. Use `ATLAS_TEST_DATABASE_URL` only with an empty, dis
 
 ## Automated checks
 
-The [checks workflow](.github/workflows/checks.yml) runs on pull requests, pushes to `main` and manual dispatch. It creates a disposable PostgreSQL 17 database for the test suite, checks the source, builds both artifacts and exercises the read-only API in isolation. It has read-only repository access and no deployment step.
+The [checks workflow](.github/workflows/checks.yml) runs on pull requests, pushes to `main` and manual dispatch. It creates a disposable PostgreSQL 17 database for the test suite, checks the source, builds both artifacts and exercises the read-only API in isolation. It also builds the static catalog snapshot and does not deploy it. The [Pages workflow](.github/workflows/pages.yml) publishes that snapshot on pushes to `main` and on manual dispatch. Both workflows stay within free GitHub Actions and GitHub Pages for a public repository.
 
 ## Commands
 
@@ -207,7 +225,7 @@ The audit compares each row against all others in an in-memory SQLite database. 
 
 The standalone catalog is a sourced snapshot. Generation time is separate from each card fetch date. Portfolio mode serves model-card observations for the snapshot. The database overview distinguishes first storage, latest successful fetch and the last confirmation of a particular observation. The model dialog keeps source reviews separate from scores and provider offers. The observation total is the sum of the source registry counts. Changes have no total in this contract.
 
-The web build includes a 1200 × 630 social image. The Heroku entry point sets absolute preview URLs from its configured HTTPS origin. For separate static hosting, set `VITE_PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash at build time. This converts the local image paths into absolute URLs for social previews. The app and image assume root hosting. Check the published metadata and image response before sharing. The footer links to the creator’s GitHub and LinkedIn profiles.
+The web build includes a 1200 × 630 social image. The Heroku entry point sets absolute preview URLs from its configured HTTPS origin. For the GitHub Pages snapshot, the Pages workflow sets `VITE_PUBLIC_ORIGIN` to `https://corbin-tech.github.io` and serves the app under `/model-atlas/`. For other separate static hosting at the site root, set `VITE_PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash at build time. This converts the local image paths into absolute URLs for social previews. Check the published metadata and image response before sharing. The footer links to the creator’s GitHub and LinkedIn profiles.
 
 ## License
 

@@ -3,7 +3,11 @@
   "compilerOptions": {
     "jsx": "preserve",
     "types": ["vite/client"],
-    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@atlas/active-client": ["./src/api/liveClient.ts"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "test/**/*.ts", "vite.config.ts"]
 }

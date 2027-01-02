@@ -6,6 +6,7 @@ export default tseslint.config(
   {
     ignores: [
       "**/dist/**",
+      "**/dist-static/**",
       "**/node_modules/**",
       "**/coverage/**",
       "apps/api/drizzle/meta/**",
