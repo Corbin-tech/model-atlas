@@ -42,8 +42,9 @@ const validHtml = `<!doctype html>
 `;
 
 const validScript = `const base = "${STATIC_BASE}";
-const models = [{ slug: "qwen-qwen3-06b", huggingFaceId: "Qwen/Qwen3-0.6B" }];
+const models = [{ slug: "qwen-qwen3-06b", huggingFaceId: "Qwen/Qwen3-0.6B", parameterCountSource: "derived-from-weights-metadata", parameterCountBillion: 7.615617 }];
 const benchmark = "unscored";
+const sourceLabel = "derived from weights metadata";
 `;
 
 describe("static snapshot output", () => {

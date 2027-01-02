@@ -58,6 +58,17 @@ export default defineConfig(({ mode }) => {
     build: {
       license: { fileName: "THIRD-PARTY.md" },
       outDir: staticMode ? "dist-static" : "dist",
+      rollupOptions: staticMode
+        ? {
+            output: {
+              manualChunks(id: string) {
+                if (id.includes("openModelEvidence.json"))
+                  return "evidence-data";
+                if (id.includes("openModels.json")) return "catalog-data";
+              },
+            },
+          }
+        : {},
     },
     plugins: [
       vue(),

@@ -8,7 +8,15 @@ import { pathToFileURL } from "node:url";
 
 export const STATIC_BASE = "/model-atlas/";
 export const STATIC_OUT = "apps/web/dist-static";
-const CATALOG_MARKERS = ["qwen-qwen3-06b", "Qwen/Qwen3-0.6B", "unscored"];
+const CATALOG_MARKERS = [
+  "qwen-qwen3-06b",
+  "Qwen/Qwen3-0.6B",
+  "unscored",
+  "parameterCountSource",
+  "derived-from-weights-metadata",
+  "7.615617",
+  "derived from weights metadata",
+];
 
 export function listFiles(root) {
   const files = [];

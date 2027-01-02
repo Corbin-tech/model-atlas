@@ -1,13 +1,16 @@
-import { marketplaceListings } from "@model-atlas/api/catalog-evidence";
 import {
   bestProviderOffers,
   creatorProgress,
 } from "@model-atlas/api/catalog-helpers";
 import { openCatalog } from "@model-atlas/api/open-catalog";
-import { StaticEvidenceReader } from "@model-atlas/api/static-evidence";
 
 const catalog = openCatalog();
-const evidence = new StaticEvidenceReader();
+
+async function evidenceReader() {
+  const { StaticEvidenceReader } =
+    await import("@model-atlas/api/static-evidence");
+  return new StaticEvidenceReader();
+}
 
 class CatalogQueryError extends Error {
   readonly data = { code: "NOT_FOUND" as const };
@@ -35,7 +38,7 @@ export const api = {
       }),
   },
   evidence: {
-    query: () => evidence.overview(),
+    query: async () => (await evidenceReader()).overview(),
   },
   modelDetail: {
     query: ({ slug }: { slug: string }) => {
@@ -61,7 +64,9 @@ export const api = {
       const fields =
         catalog.evidence.find((item) => item.modelSlug === model.slug)
           ?.fields ?? [];
-      const rows = await evidence.forModel(model);
+      const rows = await (await evidenceReader()).forModel(model);
+      const { marketplaceListings } =
+        await import("@model-atlas/api/catalog-evidence");
       return {
         modelSlug: model.slug,
         huggingFaceId: model.huggingFaceId,

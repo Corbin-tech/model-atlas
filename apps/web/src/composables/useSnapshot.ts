@@ -30,7 +30,6 @@ export function useSnapshot() {
   }
   onMounted(() => {
     void load();
-    void loadEvidence();
   });
   return {
     snapshot,

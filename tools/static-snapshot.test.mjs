@@ -7,6 +7,9 @@ describe("static snapshot build", () => {
     buildStaticSnapshot();
     const output = assertStaticOutput();
     assert.ok(output.bundle.includes("qwen-qwen3-06b"));
+    assert.ok(output.bundle.includes("parameterCountSource"));
+    assert.ok(output.bundle.includes("derived-from-weights-metadata"));
+    assert.ok(output.bundle.includes("derived from weights metadata"));
     assert.equal(output.bundle.includes("/trpc"), false);
   });
 });

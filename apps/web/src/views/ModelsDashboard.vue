@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { utcMinute } from "../evidenceFormat";
-import { computed, watch } from "vue";
-import ModelDetail from "../components/ModelDetail.vue";
+import { computed, defineAsyncComponent, watch } from "vue";
 import { useDashboardUrl } from "../composables/useDashboardUrl";
 import { useSnapshot } from "../composables/useSnapshot";
 import ComparisonPanel from "../components/ComparisonPanel.vue";
@@ -10,7 +9,6 @@ import { downloadComparison } from "../comparisonCsv";
 import { useCatalogFilters } from "../composables/useCatalogFilters";
 import CatalogToolbar from "../components/CatalogToolbar.vue";
 import HardwarePlanner from "../components/HardwarePlanner.vue";
-import MethodologyPanel from "../components/MethodologyPanel.vue";
 import StarHero from "../components/StarHero.vue";
 import ModelTable from "../components/ModelTable.vue";
 import NicheLeaders from "../components/NicheLeaders.vue";
@@ -19,6 +17,13 @@ import MetricCard from "../ui/MetricCard.vue";
 import UiTabs from "../ui/UiTabs.vue";
 import { useDashboardSection } from "../composables/useDashboardSection";
 import { useCatalogSummary } from "../composables/useCatalogSummary";
+
+const ModelDetail = defineAsyncComponent(
+  () => import("../components/ModelDetail.vue"),
+);
+const MethodologyPanel = defineAsyncComponent(
+  () => import("../components/MethodologyPanel.vue"),
+);
 
 const {
   snapshot,
@@ -53,6 +58,13 @@ const {
   models,
 } = filters;
 const { detail, order, closeDetail } = useDashboardUrl(filters, activeTab);
+watch(
+  activeTab,
+  (tab) => {
+    if (tab === "methodology") void loadEvidence();
+  },
+  { immediate: true },
+);
 function openAffiliateDisclosure(): void {
   detail.value = "";
   setSection("methodology", "affiliate-disclosure");
