@@ -17,7 +17,16 @@ describe("sourced open-model catalog", () => {
     for (const model of catalog.models) {
       expect(model.intelligenceIndex).toBeNull();
       expect(model.costPerTaskUsd).toBeNull();
-      expect(model.hardwareRequirements).toEqual([]);
+      if (model.parameterCountBillion === null) {
+        expect(model.hardwareRequirements).toEqual([]);
+      } else {
+        expect(model.hardwareRequirements).toHaveLength(3);
+        expect(
+          model.hardwareRequirements.every((row) =>
+            row.note.includes("Estimate"),
+          ),
+        ).toBe(true);
+      }
       const rows = openModelObservations.filter(
         (row) => row.subjectKey === model.huggingFaceId,
       );

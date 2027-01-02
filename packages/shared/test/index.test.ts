@@ -6,6 +6,7 @@ import {
   nicheLeaders,
   paretoFrontier,
   shortlist,
+  estimateHardwareRequirements,
   type ModelSummary,
 } from "../src/index";
 
@@ -95,10 +96,32 @@ describe("benchmark helpers", () => {
     ).toBe("demo");
   });
 
-  it("keeps unknown costs only when no budget is set", () => {
-    const unknown = model({ slug: "unknown-cost", costPerTaskUsd: null });
+  it("keeps unknown costs and memory unless hide-unknown is on", () => {
+    const unknown = model({
+      slug: "unknown-cost",
+      costPerTaskUsd: null,
+      hardwareRequirements: [],
+    });
     expect(shortlist([unknown], "any", Infinity, Infinity)).toEqual([unknown]);
-    expect(shortlist([unknown], "any", Infinity, 1)).toEqual([]);
+    expect(shortlist([unknown], "any", 20, 1)).toEqual([unknown]);
+    expect(
+      shortlist([unknown], "any", 20, 1, { hideUnknownCost: true }),
+    ).toEqual([]);
+    expect(
+      shortlist([unknown], "any", 20, Infinity, { hideUnknownMemory: true }),
+    ).toEqual([]);
+  });
+
+  it("estimates memory only from a parameter count", () => {
+    const rows = estimateHardwareRequirements(4);
+    expect(rows.map((row) => [row.precision, row.memoryGb])).toEqual([
+      ["int4", 5],
+      ["int8", 7],
+      ["bf16", 12],
+    ]);
+    expect(rows.every((row) => row.note.includes("1.15"))).toBe(true);
+    expect(estimateHardwareRequirements(32)[2]?.setup).toContain("80 GB");
+    expect(estimateHardwareRequirements(200)[2]?.setup).toContain("48 GB");
   });
 
   it("omits models without a sourced cost or score from the frontier", () => {

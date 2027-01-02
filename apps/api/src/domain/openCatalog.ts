@@ -1,5 +1,6 @@
 import {
   catalogSnapshotSchema,
+  estimateHardwareRequirements,
   modelSummarySchema,
   type CatalogSnapshot,
   type ModelSummary,
@@ -7,9 +8,16 @@ import {
 import snapshot from "./openModels.json";
 import { catalogEvidenceFor } from "./openCatalogEvidence";
 
-export const openModels: ModelSummary[] = snapshot.models.map((model) =>
-  modelSummarySchema.parse(model),
-);
+export const openModels: ModelSummary[] = snapshot.models.map((model) => {
+  const parsed = modelSummarySchema.parse(model);
+  return {
+    ...parsed,
+    hardwareRequirements:
+      parsed.parameterCountBillion === null
+        ? []
+        : estimateHardwareRequirements(parsed.parameterCountBillion),
+  };
+});
 
 export function openCatalog(): CatalogSnapshot {
   return catalogSnapshotSchema.parse({

@@ -207,6 +207,11 @@ export function costPerIntelligencePoint(
 }
 
 export { filterModels, paretoFrontier, shortlist } from "./comparison";
+export {
+  estimateHardwareRequirements,
+  hardwareEstimateFormula,
+  hardwareEstimateSummary,
+} from "./hardwareEstimate";
 export * from "./evidence";
 
 export const intelligenceBenchmark: BenchmarkVersion = {

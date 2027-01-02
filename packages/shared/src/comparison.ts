@@ -31,24 +31,33 @@ export function filterModels(
   });
 }
 
+export interface ShortlistOptions {
+  hideUnknownMemory?: boolean;
+  hideUnknownCost?: boolean;
+}
+
 export function shortlist(
   models: ModelSummary[],
   precision: string,
   memory: number,
   budget: number,
+  options: ShortlistOptions = {},
 ) {
   return models.filter((model) => {
     if (budget !== Infinity) {
-      if (model.costPerTaskUsd === null || model.costPerTaskUsd > budget)
+      if (model.costPerTaskUsd === null) {
+        if (options.hideUnknownCost) return false;
+      } else if (model.costPerTaskUsd > budget) {
         return false;
+      }
     }
-    return (
-      (precision === "any" && memory === Infinity) ||
-      model.hardwareRequirements.some(
-        (row) =>
-          (precision === "any" || row.precision === precision) &&
-          row.memoryGb <= memory,
-      )
+    if (precision === "any" && memory === Infinity) return true;
+    if (model.hardwareRequirements.length === 0)
+      return options.hideUnknownMemory !== true;
+    return model.hardwareRequirements.some(
+      (row) =>
+        (precision === "any" || row.precision === precision) &&
+        row.memoryGb <= memory,
     );
   });
 }
