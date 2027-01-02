@@ -7,7 +7,7 @@ This is a plan for the existing US app `model-atlas` on Cedar Common Runtime. No
 - Use one [Basic web dyno](https://devcenter.heroku.com/articles/dyno-sizes) with 0.5 GB of RAM. Budget USD 7 per full month before taxes or account credits. There is no second frontend dyno.
 - [Eco](https://devcenter.heroku.com/articles/eco-dyno-hours) is an alternative for eligible accounts. USD 5 per month buys 1,000 hours shared across the account. Web dynos sleep after 30 idle minutes. Check for an existing subscription before making a billing decision.
 - Use the assigned Heroku HTTPS domain. No custom domain, worker, Postgres, Redis, scheduler, file storage, API key or paid add-on is required. Check account-specific rates and current charges before the first push. No cost estimate here includes existing subscriptions.
-- This configuration serves the frozen illustrative catalog. It refuses a database connection, ingestion credentials and review credentials. It cannot import data, run migrations or accept reviews. The API serves the built web files from memory and exposes only registered routes.
+- This configuration serves the sourced open-weight catalog snapshot. It refuses a database connection, ingestion credentials and review credentials. It cannot import data, run migrations or accept reviews. The API serves the built web files from memory and exposes only registered routes.
 
 ## Local release gate
 
@@ -97,7 +97,7 @@ curl -fsS "$ORIGIN/" | grep -F "$ORIGIN/atlas-social.png"
 curl -sSI "http://${ORIGIN#https://}/?memory=20"
 ```
 
-Expect a successful health response with `ok` true, HTTP 200 on the HTTPS resources, two absolute preview references and a 308 redirect preserving the query. Verify six illustrative models, two at 20 GB, four offers, the synthetic walkthrough, a shared detail URL after reload and mobile layout. Review memory, startup, error rates and billing. Keep logs private. The router can record URL paths and queries, so never place sensitive values in shared URLs. Recheck external links and the actual social preview before announcing the site.
+Expect a successful health response with `ok` true, HTTP 200 on the HTTPS resources, two absolute preview references and a 308 redirect preserving the query. Verify at least 50 sourced models, an empty provider table, the synthetic walkthrough, a shared detail URL after reload and mobile layout. Review memory, startup, error rates and billing. Keep logs private. The router can record URL paths and queries, so never place sensitive values in shared URLs. Recheck external links and the actual social preview before announcing the site.
 
 ### 6. Stop or roll back if necessary
 

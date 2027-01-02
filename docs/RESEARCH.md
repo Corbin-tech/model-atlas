@@ -18,7 +18,7 @@ Visitors need to choose a model and provider for a workload. The core comparison
 
 ## Atlas adaptation
 
-The scaffold starts with a dashboard, provider comparison, Pareto chart, methodology panel, and ingestion jobs. Seed rows are illustrative demo measurements, not reproduced Artificial Analysis data. Production ingestion must store source timestamps, raw payload hashes, benchmark versions, and sample counts beside every normalized score.
+The scaffold starts with a dashboard, provider comparison, Pareto chart, methodology panel, and ingestion jobs. Catalog rows come from model cards whose declared license allows redistribution. Scores stay empty unless a permitted source states them. Production ingestion must store source timestamps, raw payload hashes, benchmark versions, and sample counts beside every normalized score.
 
 ## Softened interface and visualization research
 
