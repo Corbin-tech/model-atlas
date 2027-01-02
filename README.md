@@ -201,4 +201,4 @@ The web build includes a 1200 × 630 social image. The Heroku entry point sets a
 
 ## License
 
-Model Atlas is shared for portfolio review. Corbin-tech has not selected an open-source license for the project. For reuse requests, contact [Corbin-tech](https://github.com/Corbin-tech). Third-party components and fonts retain their own licenses. The [deployment guide](docs/DEPLOYMENT.md) lists the notices included in each build.
+Model Atlas is available under the [MIT License](LICENSE). Copyright (c) 2027 Corbin Johnson. Third-party components and fonts retain their own licenses. The [deployment guide](docs/DEPLOYMENT.md) lists the notices included in each build.
