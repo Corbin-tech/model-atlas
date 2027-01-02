@@ -40,6 +40,8 @@ jobs:
         with:
           run_install: false
       - run: pnpm install --frozen-lockfile
+      - name: Test tools
+        run: node --test tools/*.test.mjs
       - name: Check formatting, lint, types, architecture and tests
         env:
           ATLAS_TEST_DATABASE_URL: postgresql://atlas_ci:disposable-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/atlas_ci_test

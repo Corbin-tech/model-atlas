@@ -18,7 +18,7 @@ Atlas is a strict TypeScript monorepo. Fastify serves tRPC, Drizzle owns Postgre
 | `apps/web/src/views`      | Screens composed from UI primitives and typed data                    | ui, api, components      |
 | `apps/web/src/components` | D3-backed data visualization and domain presentation                  | shared types, tokens, D3 |
 
-`tools/check-rules.mjs` enforces these boundaries, the design-token rules, file size limits, and validation expectations. `make check` mirrors the reference-project gate: format, lint, strict types, custom rules, tests.
+`tools/check-rules.mjs` enforces these boundaries, the design-token rules, file size limits, and validation expectations. It lists `.ts`, `.vue`, and `.css` files with a Node `fs` walk, normalizes path separators, and fails if a walk errors or a required file list is empty. `make check` mirrors the reference-project gate: format, lint, strict types, custom rules, tests. Root `tools/*.test.mjs` cases run with `pnpm run test`.
 
 ## Decisions
 

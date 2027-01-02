@@ -1,47 +1,74 @@
-import { execFileSync } from "node:child_process";
 import console from "node:console";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const failures = [];
 const MAX_SOURCE_LINES = 300;
+const SKIP_DIRECTORIES = new Set(["node_modules", "dist", "coverage", ".git"]);
+const defaultFs = { readdirSync };
 
 function fail(path, line, rule, message) {
   failures.push(`${path}:${line}: [${rule}] ${message}`);
 }
 
-function listFiles(command, args) {
-  try {
-    return execFileSync(command, args, { encoding: "utf8" })
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-  } catch {
-    return [];
+export function toPosixPath(filePath) {
+  return filePath.replaceAll("\\", "/");
+}
+
+export function walkFiles(roots, predicate, fs = defaultFs) {
+  const files = [];
+  const visit = (directory) => {
+    const entries = fs.readdirSync(directory, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        if (SKIP_DIRECTORIES.has(entry.name)) continue;
+        visit(fullPath);
+        continue;
+      }
+      if (entry.isFile() && predicate(entry.name, toPosixPath(fullPath))) {
+        files.push(toPosixPath(fullPath));
+      }
+    }
+  };
+  for (const root of roots) visit(root);
+  return files.sort();
+}
+
+export function sourceFiles(roots = ["apps", "packages"], fs = defaultFs) {
+  return walkFiles(
+    roots,
+    (name) => name.endsWith(".ts") || name.endsWith(".vue"),
+    fs,
+  );
+}
+
+export function cssFiles(roots = ["apps/web/src/styles"], fs = defaultFs) {
+  return walkFiles(roots, (name) => name.endsWith(".css"), fs);
+}
+
+export function requireFiles(files, label) {
+  if (files.length === 0) {
+    fail(
+      label,
+      1,
+      "files",
+      `expected ${label} files but the walk matched none`,
+    );
   }
+  return files;
+}
+
+export function drainFailures() {
+  const found = [...failures];
+  failures.length = 0;
+  return found;
 }
 
 function lines(path) {
   return readFileSync(path, "utf8").split("\n");
-}
-
-function sourceFiles() {
-  return listFiles("find", [
-    "apps",
-    "packages",
-    "-type",
-    "f",
-    "(",
-    "-name",
-    "*.ts",
-    "-o",
-    "-name",
-    "*.vue",
-    ")",
-    "-not",
-    "-path",
-    "*/dist/*",
-  ]).sort();
 }
 
 function isAmbientGradient(fileLines, index) {
@@ -182,13 +209,7 @@ function checkSource(path) {
 }
 
 function checkCss() {
-  for (const path of listFiles("find", [
-    "apps/web/src/styles",
-    "-type",
-    "f",
-    "-name",
-    "*.css",
-  ]).sort()) {
+  for (const path of requireFiles(cssFiles(), "CSS")) {
     const fileLines = lines(path);
     fileLines.forEach((line, index) => {
       const radius = line.match(/border-radius:\s*(\d+)px/);
@@ -264,14 +285,44 @@ function checkDocs() {
   }
 }
 
-for (const path of sourceFiles()) checkSource(path);
-checkCss();
-checkRouterValidation();
-checkDocs();
-
-if (failures.length > 0) {
-  console.error(failures.join("\n"));
-  console.error(`rules: ${failures.length} failed`);
-  process.exit(1);
+export function runRules() {
+  failures.length = 0;
+  for (const path of requireFiles(sourceFiles(), "source")) checkSource(path);
+  checkCss();
+  try {
+    checkRouterValidation();
+  } catch (error) {
+    fail(
+      "apps/api/src/trpc/router.ts",
+      1,
+      "validation",
+      error instanceof Error ? error.message : "router could not be read",
+    );
+  }
+  checkDocs();
+  return [...failures];
 }
-console.log("rules: ok");
+
+function isDirectRun() {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  const entry = process.argv[1];
+  return (
+    Boolean(entry) && import.meta.url === pathToFileURL(resolve(entry)).href
+  );
+}
+
+if (isDirectRun()) {
+  try {
+    const found = runRules();
+    if (found.length > 0) {
+      console.error(found.join("\n"));
+      console.error(`rules: ${found.length} failed`);
+      process.exit(1);
+    }
+    console.log("rules: ok");
+  } catch (error) {
+    console.error(error);
+    console.error("rules: walk failed");
+    process.exit(1);
+  }
+}
