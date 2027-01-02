@@ -5,6 +5,7 @@ import {
   minimumHardwareRequirement,
   nicheLeaders,
   paretoFrontier,
+  shortlist,
   type ModelSummary,
 } from "../src/index";
 
@@ -20,6 +21,7 @@ function model(overrides: Partial<ModelSummary>): ModelSummary {
     license: "apache-2.0",
     alignment: "aligned",
     parameterCountBillion: 32,
+    contextWindowTokens: 32768,
     hardwareRequirements: [
       {
         precision: "int4",
@@ -65,6 +67,11 @@ describe("benchmark helpers", () => {
         model({ costPerTaskUsd: 2, intelligenceIndex: 50 }),
       ),
     ).toBe(0.04);
+    expect(
+      costPerIntelligencePoint(
+        model({ costPerTaskUsd: null, intelligenceIndex: 50 }),
+      ),
+    ).toBe(Number.POSITIVE_INFINITY);
   });
 
   it("selects minimum-memory hardware and niche leaders", () => {
@@ -86,6 +93,25 @@ describe("benchmark helpers", () => {
     expect(
       leaders.find((leader) => leader.niche === "coding")?.model.slug,
     ).toBe("demo");
+  });
+
+  it("keeps unknown costs only when no budget is set", () => {
+    const unknown = model({ slug: "unknown-cost", costPerTaskUsd: null });
+    expect(shortlist([unknown], "any", Infinity, Infinity)).toEqual([unknown]);
+    expect(shortlist([unknown], "any", Infinity, 1)).toEqual([]);
+  });
+
+  it("omits models without a sourced cost or score from the frontier", () => {
+    expect(
+      paretoFrontier([
+        model({
+          slug: "unknown",
+          costPerTaskUsd: null,
+          intelligenceIndex: null,
+        }),
+        model({ slug: "scored", costPerTaskUsd: 0.2, intelligenceIndex: 30 }),
+      ]).map((item) => item.slug),
+    ).toEqual(["scored"]);
   });
 
   it("keeps only cost-intelligence Pareto leaders", () => {
