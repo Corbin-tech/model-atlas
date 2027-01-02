@@ -16,7 +16,15 @@ Open **Models** to browse the sourced catalog. Filter by name, alignment, or mod
 
 ![Models view of the 68-model sourced catalog](docs/screenshots/models.png)
 
-Select a model name to inspect its details and card evidence. Copy the address to share the view, or export the filtered rows as CSV for Excel or Google Sheets.
+Select a model name to inspect its details and card evidence. The detail view includes a **Where to run** list of cloud and GPU providers. Copy the address to share the view, or export the filtered rows as CSV for Excel or Google Sheets.
+
+## Where to run and affiliate disclosure
+
+The model detail view lists DigitalOcean, Lambda, Massed Compute, Paperspace, RunPod and Vast.ai in alphabetical order. That list never changes catalog rankings, sorting, filtering or row order.
+
+Referral IDs live in `apps/web/src/affiliateConfig.ts` as obvious placeholders such as `REPLACE_WITH_DIGITALOCEAN_REFERRAL_ID`. The owner has not signed up for the programs yet, so do not commit real IDs. A placeholder or invalid ID never appears in a URL. Those links fall back to the provider's ordinary public page and stay unlabeled. That fallback is the safer default: visitors can still open a working destination, and the site never ships a fake referral code.
+
+When a real ID is configured, the matching link is marked **Affiliate link**, uses `rel="sponsored noopener"`, and may earn Model Atlas a commission or account credit. A disclosure sits next to the links, in **Methodology → Affiliate disclosure**, and in the footer. Lambda and Paperspace stay ordinary links because they have no public self-serve referral ID in this catalog.
 
 ## Compare provider offers
 
