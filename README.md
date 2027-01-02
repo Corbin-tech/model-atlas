@@ -2,19 +2,19 @@
 
 A portfolio project by [Corbin-tech](https://github.com/Corbin-tech).
 
-Which open-weight models can you inspect from public model cards, and which figures still have no source? Model Atlas lists real open-weight models, shows sourced license, parameter and context figures, and leaves scores, costs and hardware empty until a permitted source states them.
+Which open-weight models fit a local memory budget, and which figures still have no source? Model Atlas lists real open-weight models, shows sourced license, parameter and context figures, estimates memory from a sourced parameter count, and leaves scores and costs empty until a permitted source states them.
 
 **The portfolio catalog is a sourced snapshot of 68 open-weight models.** Each stated figure carries a model-card or `config.json` citation. Check current terms and measure your own workload before choosing a model.
 
-![Earlier demo screenshot of the catalog before the sourced snapshot](docs/screenshots/catalog.png)
+![Model Atlas catalog with 68 sourced open-weight models](docs/screenshots/catalog.png)
 
 [Run locally](#quick-start) · [Architecture](#architecture) · [Evidence API](docs/EVIDENCE_API.md) · [Production configuration](#production-configuration)
 
 ## Try the comparison
 
-Open **Models** to browse the sourced catalog. Filter by name, alignment, or modality. A memory or cost limit hides rows that have no sourced hardware or task-cost figure. Scores stay **unknown** until a permitted benchmark source is added.
+Open **Models** to browse the sourced catalog. Filter by name, alignment, or modality. A memory or cost limit keeps rows whose memory or cost is unknown, and those cells show an **unknown** badge. Use **Hide unknown memory** or **Hide unknown cost** to drop those rows. Scores show **no score yet**. With no scores, the table sorts by name.
 
-![Earlier demo screenshot of the models view](docs/screenshots/models.png)
+![Models view of the 68-model sourced catalog](docs/screenshots/models.png)
 
 Select a model name to inspect its details and card evidence. Copy the address to share the view, or export the filtered rows as CSV for Excel or Google Sheets.
 
@@ -22,7 +22,7 @@ Select a model name to inspect its details and card evidence. Copy the address t
 
 **Providers** stays empty in the portfolio snapshot because OpenRouter terms do not allow copying marketplace listings into this catalog. Database mode can still record connector observations when a later review approves a source.
 
-![Earlier demo screenshot of the provider table](docs/screenshots/providers.png)
+![Providers view with no sourced marketplace offers](docs/screenshots/providers.png)
 
 ## Follow a license change
 
@@ -177,11 +177,11 @@ pnpm run build  # production builds
 - Semantic tokens and un-slop rules: `docs/DESIGN_SYSTEM.md`
 - Product research synthesis: `docs/RESEARCH.md`
 
-Catalog scores, niche scores, task costs and hardware envelopes stay empty until a permitted source states them. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
+Catalog scores, niche scores and task costs stay empty until a permitted source states them. Memory envelopes are estimates from a sourced parameter count: `ceil(parameters × bytes/param × 1.15 + 2 GB)`, with 0.5, 1 and 2 bytes per parameter for INT4, INT8 and BF16. Rows without a sourced parameter count have no estimate. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
 
 ## Compare local setups
 
-In **Models**, set a memory limit and precision, then cap cost per task. Rows without a sourced hardware envelope or task cost drop out of those filters. The current snapshot has no sourced hardware or cost figures, so those limits hide every row until such figures exist.
+In **Models**, set a memory limit and precision, then cap cost per task. Unknown memory or cost stays visible and is marked unknown. Turn on **Hide unknown memory** or **Hide unknown cost** to drop those rows. A 20 GB limit keeps models whose estimated INT4, INT8 or BF16 envelope fits, plus models with no estimate unless unknown memory is hidden.
 
 Select a model in the list beside the D3 chart to inspect its setup, sample size and evidence date. Circles show efficient models within the filtered set. A diamond means another model costs no more and scores at least as high, with a strict improvement on one dimension. Exact ties share status. The stepped line follows the best available score as the budget increases. The score axis adjusts to the selection.
 
