@@ -104,6 +104,27 @@ it("renders accessible sorting, stale and sample flags and detail affordance", a
   ])
     expect(html).toContain(label);
   expect(html).not.toContain(">current<");
+  expect(html).toContain("4.00B params");
+  expect(html).toContain("4B exact");
+});
+it("keeps unknown parameter counts unlabeled by the display formatter", async () => {
+  const html = await renderToString(
+    createSSRApp(ModelTable, {
+      order: parseOrder("name"),
+      models: [
+        {
+          ...sample,
+          slug: "unknown-params",
+          parameterCountBillion: null,
+          parameterCountSource: null,
+          hardwareRequirements: [],
+        },
+      ],
+      loading: false,
+      precision: "any",
+    }),
+  );
+  expect(html).toContain("parameters unreviewed");
 });
 it("shows all provider offers, small rates and exact context sizes", async () => {
   const offer = {

@@ -740,7 +740,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": 684.489846,
+      "parameterCountBillion": 671,
       "contextWindowTokens": 163840,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -755,7 +755,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "mistralai-mistral-7b-instruct-v03",
@@ -848,7 +848,7 @@
       "huggingFaceId": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 24.011361,
+      "parameterCountBillion": 24,
       "contextWindowTokens": null,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -863,7 +863,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "mistralai-mistral-small-24b-instruct-2501",
@@ -1226,7 +1226,7 @@
       "huggingFaceId": "allenai/OLMoE-1B-7B-0924-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 6.919162,
+      "parameterCountBillion": 7,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1241,7 +1241,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "huggingfacetb-smollm2-135m-instruct",
@@ -1631,7 +1631,7 @@
       "huggingFaceId": "EleutherAI/pythia-6.9b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 6.857302,
+      "parameterCountBillion": 6.857302016,
       "contextWindowTokens": 2048,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1646,7 +1646,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "eleutherai-gpt-neox-20b",
@@ -1658,7 +1658,7 @@
       "huggingFaceId": "EleutherAI/gpt-neox-20b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 20.554568,
+      "parameterCountBillion": 20.55456768,
       "contextWindowTokens": 2048,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1673,7 +1673,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "snowflake-snowflake-arctic-instruct",
@@ -1685,7 +1685,7 @@
       "huggingFaceId": "Snowflake/snowflake-arctic-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 478.584609,
+      "parameterCountBillion": 480,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1700,7 +1700,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "01-ai-yi-15-9b-chat",
@@ -1793,7 +1793,7 @@
       "huggingFaceId": "openai/gpt-oss-20b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 20.914757,
+      "parameterCountBillion": 21,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1808,7 +1808,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "openai-gpt-oss-120b",
@@ -1820,7 +1820,7 @@
       "huggingFaceId": "openai/gpt-oss-120b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": 116.829157,
+      "parameterCountBillion": 117,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1835,7 +1835,7 @@
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
       "staleAfter": "2027-01-16T03:35:49.350Z",
-      "parameterCountSource": "derived-from-weights-metadata"
+      "parameterCountSource": "model-card"
     }
   ],
   "skipped": []

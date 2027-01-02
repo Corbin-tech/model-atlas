@@ -52,6 +52,25 @@ export const parameterCountSourceLabels: Record<ParameterCountSource, string> =
     "derived-from-weights-metadata": "derived from weights metadata",
   };
 
+function threeSignificantFigures(value: number): string {
+  const text = value.toPrecision(3);
+  if (!text.includes("e") && !text.includes("E")) return text;
+  return Number(text).toString();
+}
+
+/** Display-only rounding. Catalog data keeps the full stored figure. */
+export function formatParameterCount(billion: number): string {
+  if (!Number.isFinite(billion) || billion <= 0) return "unknown";
+  if (billion < 1) return `${threeSignificantFigures(billion * 1000)}M`;
+  const text = threeSignificantFigures(billion);
+  if (billion < 10 && !text.includes(".")) return `${text}.0B`;
+  return `${text}B`;
+}
+
+export function exactParameterCountLabel(billion: number): string {
+  return `${billion}B exact`;
+}
+
 export const hardwareRequirementSchema = z.object({
   precision: z.enum(["bf16", "int8", "int4"]),
   memoryGb: z.number().positive(),

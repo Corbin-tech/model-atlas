@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { alignmentLabels, isLowSample, nicheLabels } from "@model-atlas/shared";
+import {
+  alignmentLabels,
+  exactParameterCountLabel,
+  formatParameterCount,
+  isLowSample,
+  nicheLabels,
+} from "@model-atlas/shared";
 import {
   knownFigure,
   parameterCountSourceLabel,
@@ -93,8 +99,13 @@ onBeforeUnmount(() => dialog.value?.close());
             >unknown</span
           >
           <template v-else>
-            {{ model.parameterCountBillion }}B ·
-            {{ parameterCountSourceLabel(model.parameterCountSource) }}
+            <span
+              :title="exactParameterCountLabel(model.parameterCountBillion)"
+            >
+              {{ formatParameterCount(model.parameterCountBillion) }}
+            </span>
+            · {{ parameterCountSourceLabel(model.parameterCountSource) }} ·
+            {{ exactParameterCountLabel(model.parameterCountBillion) }}
           </template>
           · Context
           <span
@@ -105,6 +116,16 @@ onBeforeUnmount(() => dialog.value?.close());
           <template v-else>
             {{ model.contextWindowTokens }} tokens · sourced
           </template>
+        </p>
+        <p
+          v-if="
+            model.huggingFaceId === 'deepseek-ai/DeepSeek-R1' &&
+            model.parameterCountSource === 'model-card'
+          "
+          class="ma-copy"
+        >
+          The card states 671B total. Weights metadata counts 684.489846B
+          because the released checkpoint includes the MTP layer.
         </p>
         <p>
           Intelligence {{ scoreLabel(model.intelligenceIndex) }} · Coding

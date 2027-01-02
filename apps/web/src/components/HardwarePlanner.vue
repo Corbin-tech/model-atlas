@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {
+  exactParameterCountLabel,
+  formatParameterCount,
   hardwareEstimateSummary,
   type HardwareRequirement,
   type ModelSummary,
@@ -54,11 +56,19 @@ function byPrecision(
               <span class="ma-model-name" :title="model.name">{{
                 model.name
               }}</span>
-              <span class="ma-model-meta">
+              <span
+                class="ma-model-meta"
+                :title="
+                  model.parameterCountBillion === null
+                    ? undefined
+                    : exactParameterCountLabel(model.parameterCountBillion)
+                "
+              >
                 {{
                   model.parameterCountBillion === null
                     ? "Parameters unreviewed"
-                    : model.parameterCountBillion + "B params"
+                    : formatParameterCount(model.parameterCountBillion) +
+                      " params"
                 }}
                 ·
                 {{ model.license }}

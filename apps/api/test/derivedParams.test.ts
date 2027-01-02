@@ -54,6 +54,32 @@ describe("derived parameter counts", () => {
     }
   });
 
+  it("prefers a sourced card total over a derived figure when both exist", () => {
+    const catalog = openCatalog();
+    const r1 = catalog.models.find(
+      (model) => model.huggingFaceId === "deepseek-ai/DeepSeek-R1",
+    );
+    expect(r1?.parameterCountBillion).toBe(671);
+    expect(r1?.parameterCountSource).toBe("model-card");
+    const derived = openModelObservations.find(
+      (row) =>
+        row.subjectKey === "deepseek-ai/DeepSeek-R1" &&
+        row.metric === "weights-metadata.parameters",
+    );
+    expect(derived?.value).toMatchObject({ totalBillion: 684.489846 });
+    expect(
+      openModelObservations.some(
+        (row) =>
+          row.subjectKey === "deepseek-ai/DeepSeek-R1" &&
+          row.metric === "model-card.parameters",
+      ),
+    ).toBe(true);
+    const mixtral = catalog.models.find(
+      (model) => model.huggingFaceId === "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    );
+    expect(mixtral?.parameterCountSource).toBe("derived-from-weights-metadata");
+  });
+
   it("requires a source URL on every derived report row", () => {
     expect(report.filled.length).toBeGreaterThan(0);
     for (const row of report.filled) {
