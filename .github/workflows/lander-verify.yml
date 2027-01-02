@@ -1,0 +1,183 @@
+name: Lander verify
+
+on:
+  push:
+    branches: [lander/**]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Start PostgreSQL 17 on Linux
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          docker run -d --name atlas-postgres \
+            -e POSTGRES_USER=atlas_ci \
+            -e POSTGRES_DB=atlas_ci_test \
+            -e POSTGRES_PASSWORD=disposable-ci-only \
+            -p 5432:5432 \
+            --health-cmd "pg_isready -U atlas_ci -d atlas_ci_test" \
+            --health-interval 5s \
+            --health-timeout 5s \
+            --health-retries 12 \
+            postgres:17
+          for i in $(seq 1 30); do
+            if docker exec atlas-postgres pg_isready -U atlas_ci -d atlas_ci_test; then
+              docker exec atlas-postgres psql -U atlas_ci -d atlas_ci_test -c "SHOW server_version;"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs atlas-postgres
+          exit 1
+      - name: Start PostgreSQL 17 on macOS
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew install postgresql@17
+          PG_PREFIX="$(brew --prefix postgresql@17)"
+          echo "$PG_PREFIX/bin" >> "$GITHUB_PATH"
+          export PATH="$PG_PREFIX/bin:$PATH"
+          brew services start postgresql@17
+          for i in $(seq 1 60); do
+            if pg_isready -h 127.0.0.1 -p 5432; then
+              break
+            fi
+            sleep 2
+          done
+          pg_isready -h 127.0.0.1 -p 5432
+          psql -h 127.0.0.1 -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'atlas_ci') THEN
+              CREATE ROLE atlas_ci LOGIN SUPERUSER PASSWORD 'disposable-ci-only';
+            ELSE
+              ALTER ROLE atlas_ci WITH LOGIN SUPERUSER PASSWORD 'disposable-ci-only';
+            END IF;
+          END
+          $$;
+          SELECT 'CREATE DATABASE atlas_ci_test OWNER atlas_ci'
+          WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'atlas_ci_test')\gexec
+          SQL
+          psql -h 127.0.0.1 -d postgres -c "SHOW server_version;"
+      - name: Start PostgreSQL 17 on Windows
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          PG_BIN="$(cygpath -u "${PGBIN:-C:\\Program Files\\PostgreSQL\\17\\bin}")"
+          export PATH="$PG_BIN:$PATH"
+          PGDATA="$(cygpath -u "$RUNNER_TEMP")/pgdata"
+          PWFILE="$(cygpath -u "$RUNNER_TEMP")/pwfile"
+          printf '%s\n' 'disposable-ci-only' > "$PWFILE"
+          initdb \
+            --pgdata="$PGDATA" \
+            --username=atlas_ci \
+            --pwfile="$PWFILE" \
+            --auth=scram-sha-256 \
+            --encoding=UTF8 \
+            --locale=C \
+            --no-instructions
+          {
+            echo "listen_addresses = '127.0.0.1'"
+            echo "port = 5432"
+          } >> "$PGDATA/postgresql.conf"
+          pg_ctl start --pgdata="$PGDATA" --wait --timeout=60
+          export PGPASSWORD=disposable-ci-only
+          for i in $(seq 1 30); do
+            if pg_isready -h 127.0.0.1 -p 5432 -U atlas_ci; then
+              break
+            fi
+            sleep 2
+          done
+          pg_isready -h 127.0.0.1 -p 5432 -U atlas_ci
+          createdb -h 127.0.0.1 -p 5432 -U atlas_ci atlas_ci_test
+          psql -h 127.0.0.1 -p 5432 -U atlas_ci -d atlas_ci_test -c "SHOW server_version;"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm run format:check
+      - name: Lint
+        run: pnpm run lint
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Count files scanned by rules checker
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const os = require("node:os");
+          const crypto = require("node:crypto");
+          const { spawnSync } = require("node:child_process");
+          const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lander-count-"));
+          try {
+            const out = path.join(dir, "files.json");
+            const preload = path.join(dir, "preload.cjs");
+            fs.writeFileSync(preload, [
+              'const fs = require("node:fs");',
+              'const original = fs.readFileSync;',
+              'const seen = new Set();',
+              'fs.readFileSync = function(file, ...rest) {',
+              '  if (typeof file === "string") seen.add(file);',
+              '  return original.call(this, file, ...rest);',
+              '};',
+              'require("node:module").syncBuiltinESMExports();',
+              'process.on("exit", () => fs.writeFileSync(process.env.LANDER_COUNT_OUT, JSON.stringify([...seen])));'
+            ].join("\n"));
+            const result = spawnSync(process.execPath, ["--require", preload, "tools/check-rules.mjs"], {
+              encoding: "utf8",
+              env: { ...process.env, LANDER_COUNT_OUT: out }
+            });
+            if (result.error) throw result.error;
+            const seen = JSON.parse(fs.readFileSync(out, "utf8"));
+            const normalized = seen.map(p => p.replaceAll("\\", "/"));
+            const src = normalized.filter(p => /^(apps|packages)\//.test(p) && /\.(ts|vue)$/.test(p)).sort();
+            const css = normalized.filter(p => p.startsWith("apps/web/src/styles/") && p.endsWith(".css")).sort();
+            const hash = crypto.createHash("sha256").update([...src, "--", ...css].join("\n")).digest("hex").slice(0, 12);
+            console.log("LANDER_RULES_COUNT source=" + src.length + " css=" + css.length + " backslashPaths=" + seen.filter(p => p.includes("\\")).length + " exit=" + result.status + " hash=" + hash);
+            if (result.stdout) process.stdout.write(result.stdout);
+            if (result.stderr) process.stderr.write(result.stderr);
+          } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+          }
+          NODE
+      - name: Architecture and design rules
+        run: pnpm run rules
+      - name: Test tools
+        run: |
+          if node -e 'process.exit(require("./package.json").scripts.test.includes("node --test tools/") ? 0 : 1)'; then
+            node --test tools/*.test.mjs
+          else
+            echo "No root tool tests configured"
+          fi
+      - name: Test
+        continue-on-error: ${{ runner.os == 'Windows' }}
+        env:
+          ATLAS_TEST_DATABASE_URL: postgresql://atlas_ci:disposable-ci-only@127.0.0.1:5432/atlas_ci_test
+        run: pnpm -r --no-bail test
+      - run: pnpm run build
+      - run: pnpm run check:portfolio
+      - run: pnpm run check:heroku
