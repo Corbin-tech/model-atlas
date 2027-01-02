@@ -7,6 +7,7 @@ import type {
   ReleasePoint,
 } from "@model-atlas/shared";
 import UiButton from "../ui/UiButton.vue";
+import AffiliateDisclosure from "./AffiliateDisclosure.vue";
 import EvidencePanel from "./EvidencePanel.vue";
 import EvidenceWalkthrough from "./EvidenceWalkthrough.vue";
 defineEmits<{ retry: [] }>();
@@ -118,5 +119,6 @@ const latest = computed(() => {
     </article>
     <EvidencePanel v-else-if="evidence" :evidence="evidence" :models="models" />
     <p v-else role="status" class="ma-card--span12">Loading evidence…</p>
+    <AffiliateDisclosure />
   </section>
 </template>

@@ -9,6 +9,9 @@ import ModelsDashboard from "./views/ModelsDashboard.vue";
 
 const { mode, resolvedTheme, cycleMode } = useTheme();
 const { activeSection, dashboardSections, setSection } = useDashboardSection();
+function openAffiliateDisclosure(): void {
+  setSection("methodology", "affiliate-disclosure");
+}
 
 const themeName = computed(() => {
   const theme = mode.value === "system" ? resolvedTheme.value : mode.value;
@@ -88,6 +91,9 @@ onBeforeUnmount(() => {
     <main class="ma-main">
       <ModelsDashboard />
     </main>
-    <SiteFooter @select-section="setSection" />
+    <SiteFooter
+      @select-section="setSection"
+      @open-disclosure="openAffiliateDisclosure"
+    />
   </div>
 </template>

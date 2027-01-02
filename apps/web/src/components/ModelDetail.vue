@@ -7,9 +7,19 @@ import UiButton from "../ui/UiButton.vue";
 import { utcMinute as utc } from "../evidenceFormat";
 import ModelEvidence from "./ModelEvidence.vue";
 import ProviderOffers from "./ProviderOffers.vue";
+import WhereToRun from "./WhereToRun.vue";
 
 const props = defineProps<{ slug: string }>();
-defineEmits<{ close: [] }>();
+const emit = defineEmits<{ close: []; openDisclosure: [] }>();
+const leavingForDisclosure = ref(false);
+function openDisclosure(): void {
+  leavingForDisclosure.value = true;
+  dialog.value?.close();
+  emit("openDisclosure");
+}
+function onDialogClose(): void {
+  if (!leavingForDisclosure.value) emit("close");
+}
 const dialog = ref<HTMLDialogElement>();
 const { model, detail, load, error } = useModelDetail(props.slug);
 function cycleFocus(event: KeyboardEvent) {
@@ -37,7 +47,7 @@ onBeforeUnmount(() => dialog.value?.close());
     class="ma-card ma-detail"
     aria-labelledby="detail-name"
     @keydown.tab="cycleFocus"
-    @close="$emit('close')"
+    @close="onDialogClose"
   >
     <div class="ma-card-header">
       <h2 id="detail-name" class="ma-card-title">
@@ -116,6 +126,7 @@ onBeforeUnmount(() => dialog.value?.close());
           </li>
         </ul>
         <p v-else>No estimates available.</p>
+        <WhereToRun @open-disclosure="openDisclosure" />
         <h3>Niche fit</h3>
         <ul v-if="model.nicheFits.length">
           <li v-for="item in model.nicheFits" :key="item.niche">

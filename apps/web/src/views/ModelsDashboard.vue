@@ -30,8 +30,11 @@ const {
   loadEvidence,
 } = useSnapshot();
 const filters = useCatalogFilters(computed(() => snapshot.value?.models ?? []));
-const { activeSection: activeTab, dashboardSections: tabs } =
-  useDashboardSection();
+const {
+  activeSection: activeTab,
+  dashboardSections: tabs,
+  setSection,
+} = useDashboardSection();
 const {
   query,
   alignment,
@@ -50,6 +53,10 @@ const {
   models,
 } = filters;
 const { detail, order, closeDetail } = useDashboardUrl(filters, activeTab);
+function openAffiliateDisclosure(): void {
+  detail.value = "";
+  setSection("methodology", "affiliate-disclosure");
+}
 // Land on the shared selection after the asynchronous catalog has rendered.
 const initialUrl = new URL(location.href);
 watch(
@@ -244,6 +251,7 @@ const {
       :key="detail"
       :slug="detail"
       @close="closeDetail"
+      @open-disclosure="openAffiliateDisclosure"
     />
   </template>
 </template>

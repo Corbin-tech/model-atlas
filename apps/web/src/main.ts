@@ -8,6 +8,7 @@ import "@fontsource/pt-serif/700.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
+import "./styles/affiliates.css";
 
 createApp(App).mount("#app");
 import "./styles/comparison.css";
