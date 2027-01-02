@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { alignmentLabels, isLowSample, nicheLabels } from "@model-atlas/shared";
-import { knownFigure } from "../evidenceFormat";
+import { knownFigure, scoreLabel } from "../evidenceFormat";
 import { useModelDetail } from "../composables/useModelDetail";
 import UiButton from "../ui/UiButton.vue";
 import { utcMinute as utc } from "../evidenceFormat";
@@ -72,15 +72,31 @@ onBeforeUnmount(() => dialog.value?.close());
           measurement.
         </p>
         <p>
-          Parameters {{ knownFigure(model.parameterCountBillion) }}B · Context
-          {{ knownFigure(model.contextWindowTokens) }} tokens
+          Parameters
+          <span
+            v-if="model.parameterCountBillion === null"
+            class="ma-badge ma-badge--warning"
+            >unknown</span
+          >
+          <template v-else>
+            {{ model.parameterCountBillion }}B · sourced
+          </template>
+          · Context
+          <span
+            v-if="model.contextWindowTokens === null"
+            class="ma-badge ma-badge--warning"
+            >unknown</span
+          >
+          <template v-else>
+            {{ model.contextWindowTokens }} tokens · sourced
+          </template>
         </p>
         <p>
-          Intelligence {{ knownFigure(model.intelligenceIndex) }} · Coding
-          {{ knownFigure(model.codingIndex) }} · Cyber
-          {{ knownFigure(model.cyberIndex) }} · Safety
-          {{ knownFigure(model.safetyIndex) }} · Decision
-          {{ knownFigure(model.decisionIndex) }}
+          Intelligence {{ scoreLabel(model.intelligenceIndex) }} · Coding
+          {{ scoreLabel(model.codingIndex) }} · Cyber
+          {{ scoreLabel(model.cyberIndex) }} · Safety
+          {{ scoreLabel(model.safetyIndex) }} · Decision
+          {{ scoreLabel(model.decisionIndex) }}
         </p>
         <p>
           Task cost
@@ -96,7 +112,7 @@ onBeforeUnmount(() => dialog.value?.close());
         <ul v-if="model.hardwareRequirements.length">
           <li v-for="(item, i) in model.hardwareRequirements" :key="i">
             {{ item.precision.toUpperCase() }} · {{ item.memoryGb }} GB ·
-            {{ item.setup }} · {{ item.note }}
+            {{ item.setup }} · estimate · {{ item.note }}
           </li>
         </ul>
         <p v-else>No estimates available.</p>

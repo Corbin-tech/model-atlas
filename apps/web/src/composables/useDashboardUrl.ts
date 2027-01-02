@@ -26,6 +26,8 @@ export function dashboardState(
         "";
     }
     query.value = (params.get("q") ?? "").slice(0, 80);
+    filters.hideUnknownMemory.value = params.get("hideMemory") === "1";
+    filters.hideUnknownCost.value = params.get("hideCost") === "1";
     const cost = params.get("budget");
     budget.value =
       cost &&
@@ -46,12 +48,10 @@ export function dashboardState(
       set(key, field.value, options[0]?.value ?? "");
     set("q", query.value);
     set("budget", budget.value, "any");
+    set("hideMemory", filters.hideUnknownMemory.value ? "1" : "");
+    set("hideCost", filters.hideUnknownCost.value ? "1" : "");
     set("model", tab.value === "models" ? detail.value : "");
-    set(
-      "sort",
-      (order.value.descending ? "-" : "") + order.value.key,
-      "-intelligence",
-    );
+    set("sort", (order.value.descending ? "-" : "") + order.value.key, "name");
     return url;
   }
   return { read, write, detail, order };

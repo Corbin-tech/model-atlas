@@ -23,7 +23,7 @@ export interface Order {
   key: SortKey;
   descending: boolean;
 }
-export const defaultOrder: Order = { key: "intelligence", descending: true };
+export const defaultOrder: Order = { key: "name", descending: false };
 
 export function parseOrder(raw: string | null): Order {
   const key = raw?.replace(/^-/, "");
@@ -65,6 +65,20 @@ export function orderedModels(
         return Date.parse(m.measuredAt);
     }
   }
+  const scored = models.some((model) => value(model) !== undefined);
+  const fallback =
+    !scored &&
+    [
+      "intelligence",
+      "cyber",
+      "coding",
+      "safety",
+      "decision",
+      "cost",
+      "time",
+    ].includes(order.key);
+  if (fallback)
+    return [...models].sort((a, b) => a.name.localeCompare(b.name, "en"));
   return [...models].sort((a, b) => {
     const x = value(a),
       y = value(b);

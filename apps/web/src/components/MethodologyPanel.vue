@@ -45,8 +45,9 @@ const latest = computed(() => {
       <div class="ma-card-body">
         <p class="ma-copy">
           {{ benchmark?.version }} · The catalog leaves scores empty until a
-          sourced measurement exists. Memory figures stay empty until a source
-          states them.
+          sourced measurement exists. Memory figures are estimates from a
+          sourced parameter count: ceil(parameters × bytes/param × 1.15 + 2 GB),
+          with 0.5 / 1 / 2 bytes per parameter for INT4, INT8 and BF16.
         </p>
         <p class="ma-copy">
           Circles mark efficient models. For each diamond, another filtered

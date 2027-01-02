@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import type { HardwareRequirement, ModelSummary } from "@model-atlas/shared";
+import {
+  hardwareEstimateSummary,
+  type HardwareRequirement,
+  type ModelSummary,
+} from "@model-atlas/shared";
 
 defineProps<{
   models: ModelSummary[];
@@ -27,7 +31,7 @@ function byPrecision(
   >
     <table class="ma-table">
       <caption class="ma-caption">
-        <span>Estimated memory by precision. Each setup is an example.</span>
+        <span>{{ hardwareEstimateSummary }} Each setup is an example.</span>
       </caption>
       <thead>
         <tr>
@@ -67,8 +71,9 @@ function byPrecision(
                 {{ byPrecision(model, precision)!.memoryGb }} GB ·
                 {{ byPrecision(model, precision)!.setup }}
               </span>
+              <span class="ma-badge">estimate</span>
             </div>
-            <span v-else class="ma-model-meta">unreviewed</span>
+            <span v-else class="ma-badge ma-badge--warning">unknown</span>
           </td>
           <td class="ma-hardware-note">
             {{

@@ -100,6 +100,7 @@ it("renders accessible sorting, stale and sample flags and detail affordance", a
     "low sample",
     "$0.1",
     "Sourced catalog",
+    "estimate",
   ])
     expect(html).toContain(label);
   expect(html).not.toContain(">current<");

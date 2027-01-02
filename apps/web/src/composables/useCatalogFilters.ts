@@ -14,6 +14,8 @@ export function useCatalogFilters(catalog: Ref<ModelSummary[]>) {
   const precision = ref("any");
   const memory = ref("any");
   const budget = ref("any");
+  const hideUnknownMemory = ref(false);
+  const hideUnknownCost = ref(false);
   const precisionOptions = [
     { label: "Any precision", value: "any" },
     ...["int4", "int8", "bf16"].map((value) => ({
@@ -46,6 +48,7 @@ export function useCatalogFilters(catalog: Ref<ModelSummary[]>) {
     query.value = "";
     alignment.value = modality.value = "all";
     precision.value = memory.value = budget.value = "any";
+    hideUnknownMemory.value = hideUnknownCost.value = false;
   }
   const models = computed(() =>
     shortlist(
@@ -60,6 +63,10 @@ export function useCatalogFilters(catalog: Ref<ModelSummary[]>) {
       precision.value,
       memory.value === "any" ? Infinity : Number(memory.value),
       budget.value === "any" ? Infinity : Number(budget.value),
+      {
+        hideUnknownMemory: hideUnknownMemory.value,
+        hideUnknownCost: hideUnknownCost.value,
+      },
     ),
   );
 
@@ -83,6 +90,8 @@ export function useCatalogFilters(catalog: Ref<ModelSummary[]>) {
     precision,
     memory,
     budget,
+    hideUnknownMemory,
+    hideUnknownCost,
     precisionOptions,
     memoryOptions,
     budgetOptions,

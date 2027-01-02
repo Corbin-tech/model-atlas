@@ -79,7 +79,7 @@ const ordered = computed(() =>
           <span class="num">{{
             item.costPerTaskUsd === null ? "unknown" : "$" + item.costPerTaskUsd
           }}</span><span class="num">{{
-            item.intelligenceIndex ?? "unknown"
+            item.intelligenceIndex ?? "no score yet"
           }}</span>
         </button>
       </div>
@@ -89,7 +89,13 @@ const ordered = computed(() =>
           {{ alternative.name }} scores {{ alternative.intelligenceIndex }} at
           ${{ alternative.costPerTaskUsd }} per task.
         </p>
-        <p v-else>Efficient at this demo cost within the current selection.</p>
+        <p v-else>
+          {{
+            selected.intelligenceIndex === null
+              ? "No score yet, so this row is not ranked on the cost–score chart."
+              : "Efficient at this cost within the current selection."
+          }}
+        </p>
         <p v-if="profile">
           Estimated {{ profile.precision.toUpperCase() }} memory ·
           {{ profile.memoryGb }} GB · {{ profile.setup }}<br />{{

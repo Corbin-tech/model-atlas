@@ -8,6 +8,7 @@ import ComparisonPanel from "../components/ComparisonPanel.vue";
 import UiButton from "../ui/UiButton.vue";
 import { downloadComparison } from "../comparisonCsv";
 import { useCatalogFilters } from "../composables/useCatalogFilters";
+import CatalogToolbar from "../components/CatalogToolbar.vue";
 import HardwarePlanner from "../components/HardwarePlanner.vue";
 import MethodologyPanel from "../components/MethodologyPanel.vue";
 import StarHero from "../components/StarHero.vue";
@@ -15,7 +16,6 @@ import ModelTable from "../components/ModelTable.vue";
 import NicheLeaders from "../components/NicheLeaders.vue";
 import ProviderOffers from "../components/ProviderOffers.vue";
 import MetricCard from "../ui/MetricCard.vue";
-import UiSelect from "../ui/UiSelect.vue";
 import UiTabs from "../ui/UiTabs.vue";
 import { useDashboardSection } from "../composables/useDashboardSection";
 import { useCatalogSummary } from "../composables/useCatalogSummary";
@@ -39,6 +39,8 @@ const {
   precision,
   memory,
   budget,
+  hideUnknownMemory,
+  hideUnknownCost,
   precisionOptions,
   memoryOptions,
   budgetOptions,
@@ -112,8 +114,8 @@ const {
         {{ lowSampleCount }} below 30 samples</span
       >
       <span
-        >Scores and costs stay unknown until a sourced measurement exists.
-        Generation time does not refresh measurements.</span
+        >Scores stay “no score yet” until a sourced measurement exists. Memory
+        figures marked estimate come from a sourced parameter count.</span
       >
     </div>
     <section class="ma-metrics" aria-label="Catalog summary">
@@ -151,59 +153,31 @@ const {
               <h3 class="ma-card-title">Open model catalog</h3>
               <span class="ma-badge ma-badge--primary">Sourced catalog</span>
             </div>
-            <div class="ma-toolbar">
-              <input
-                v-model="query"
-                class="ma-input"
-                maxlength="80"
-                type="search"
-                placeholder="Filter model, creator, repo, or license"
-                aria-label="Filter models"
-              />
-              <UiSelect
-                v-model="alignment"
-                label="Alignment"
-                :options="alignmentOptions"
-              />
-              <UiSelect
-                v-model="modality"
-                label="Modality"
-                :options="modalityOptions"
-              />
-              <UiSelect
-                v-model="precision"
-                label="Precision"
-                :options="precisionOptions"
-              />
-              <UiSelect
-                v-model="memory"
-                label="Memory limit"
-                :options="memoryOptions"
-              />
-              <UiSelect
-                v-model="budget"
-                label="Max USD / task"
-                :options="budgetOptions"
-              />
-              <div class="ma-actions">
-                <UiButton variant="quiet" @click="resetFilters">
-                  Reset filters
-                </UiButton>
-                <UiButton
-                  variant="primary"
-                  :disabled="!models.length"
-                  @click="
-                    downloadComparison(
-                      models,
-                      snapshot.benchmark.version,
-                      precision,
-                    )
-                  "
-                >
-                  Export CSV ({{ models.length }})
-                </UiButton>
-              </div>
-            </div>
+            <CatalogToolbar
+              v-model:query="query"
+              v-model:alignment="alignment"
+              v-model:modality="modality"
+              v-model:precision="precision"
+              v-model:memory="memory"
+              v-model:budget="budget"
+              v-model:hide-unknown-memory="hideUnknownMemory"
+              v-model:hide-unknown-cost="hideUnknownCost"
+              :alignment-options="alignmentOptions"
+              :modality-options="modalityOptions"
+              :precision-options="precisionOptions"
+              :memory-options="memoryOptions"
+              :budget-options="budgetOptions"
+              :export-count="models.length"
+              :export-disabled="!models.length"
+              @reset="resetFilters"
+              @export="
+                downloadComparison(
+                  models,
+                  snapshot.benchmark.version,
+                  precision,
+                )
+              "
+            />
             <ComparisonPanel
               v-if="models.length"
               :models="models"

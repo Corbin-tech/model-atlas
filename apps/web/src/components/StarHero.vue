@@ -45,9 +45,9 @@ const stars = [
       <div class="ma-hero-eyebrow">Open-weight model evidence</div>
       <h2 id="hero-title" class="ma-title">Choose local models by evidence.</h2>
       <p class="ma-copy ma-hero-subcopy">
-        Explore open-weight models by license, stated size, and context length.
-        Scores, costs, and hardware stay unknown until a source states them.
-        Check the original license before using a model.
+        Explore open-weight models by license, stated size, estimated memory,
+        and context length. Scores and costs stay unknown until a source states
+        them. Check the original license before using a model.
       </p>
     </div>
   </section>

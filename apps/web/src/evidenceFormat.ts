@@ -2,6 +2,10 @@ export function knownFigure(value: number | null | undefined): string {
   return typeof value === "number" ? String(value) : "unknown";
 }
 
+export function scoreLabel(value: number | null | undefined): string {
+  return typeof value === "number" ? String(value) : "no score yet";
+}
+
 export function shortValue(value: unknown): string {
   if (value === null || value === undefined) return "—";
   if (typeof value === "number") {

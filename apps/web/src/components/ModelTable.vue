@@ -9,7 +9,7 @@ import {
   topNicheFit,
   type ModelSummary,
 } from "@model-atlas/shared";
-import { knownFigure } from "../evidenceFormat";
+import { knownFigure, scoreLabel } from "../evidenceFormat";
 
 import {
   columns,
@@ -185,20 +185,21 @@ function parameters(model: ModelSummary): string {
             }"
           >
             <span :class="scoreClass(model.intelligenceIndex)">{{
-              knownFigure(model.intelligenceIndex)
+              scoreLabel(model.intelligenceIndex)
             }}</span>
           </td>
           <td class="num">
             <span :class="scoreClass(model.cyberIndex)">{{
-              knownFigure(model.cyberIndex)
+              scoreLabel(model.cyberIndex)
             }}</span>
           </td>
           <td class="num">
-            {{
-              model.costPerTaskUsd === null
-                ? "unknown"
-                : "$" + model.costPerTaskUsd
-            }}
+            <span
+              v-if="model.costPerTaskUsd === null"
+              class="ma-badge ma-badge--warning"
+              >unknown</span
+            >
+            <template v-else>${{ model.costPerTaskUsd }}</template>
           </td>
           <td>
             <div v-if="topNicheFit(model)" class="ma-model-cell">
@@ -221,17 +222,25 @@ function parameters(model: ModelSummary): string {
                 ·
                 {{ minimumHardwareRequirement(model, precision)!.precision }}
               </span>
+              <span class="ma-badge">estimate</span>
               <span class="ma-model-meta">{{
                 minimumHardwareRequirement(model, precision)!.setup
               }}</span>
             </div>
-            <span v-else class="ma-model-meta">unreviewed</span>
+            <span v-else class="ma-badge ma-badge--warning">unknown</span>
           </td>
-          <td class="num">{{ knownFigure(model.codingIndex) }}</td>
-          <td class="num">{{ knownFigure(model.safetyIndex) }}</td>
-          <td class="num">{{ knownFigure(model.decisionIndex) }}</td>
+          <td class="num">{{ scoreLabel(model.codingIndex) }}</td>
+          <td class="num">{{ scoreLabel(model.safetyIndex) }}</td>
+          <td class="num">{{ scoreLabel(model.decisionIndex) }}</td>
           <td class="num">{{ knownFigure(model.timePerTaskMinutes) }}</td>
-          <td>{{ model.country }}</td>
+          <td>
+            <span
+              v-if="model.country === 'unknown'"
+              class="ma-badge ma-badge--warning"
+              >unknown</span
+            >
+            <template v-else>{{ model.country }}</template>
+          </td>
           <td>
             <div class="ma-model-meta">
               {{ model.measuredAt.slice(0, 10) }} · n={{

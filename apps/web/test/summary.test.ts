@@ -26,3 +26,23 @@ it("sorts unknown scores after known scores", () => {
     orderedModels([unknown, sample], parseOrder("intelligence"), "any")[0],
   ).toBe(sample);
 });
+
+it("sorts by name when no intelligence scores exist", () => {
+  const later = {
+    ...sample,
+    slug: "zeta",
+    name: "Zeta",
+    intelligenceIndex: null,
+  };
+  const earlier = {
+    ...sample,
+    slug: "alpha",
+    name: "Alpha",
+    intelligenceIndex: null,
+  };
+  expect(
+    orderedModels([later, earlier], parseOrder("intelligence"), "any").map(
+      (model) => model.name,
+    ),
+  ).toEqual(["Alpha", "Zeta"]);
+});
