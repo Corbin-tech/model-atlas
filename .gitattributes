@@ -1,0 +1,6 @@
+# Keep text files on LF in every checkout, including Windows.
+* text=auto eol=lf
+
+# Images are binary and must not be line-ending converted.
+*.png binary
+*.ico binary

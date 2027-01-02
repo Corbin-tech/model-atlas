@@ -162,7 +162,7 @@ Connector runs register the source, store immutable content-hashed snapshots, ap
 
 See [Evidence API](docs/EVIDENCE_API.md) for review states and citations. Connector runs are manual. A reviewer needs a separate bearer credential. Check every URL before adding it to `PUBLIC_EVIDENCE_URLS`. Reject any URL containing secrets, including in the path. The configured set controls public responses for past and future records. The two built-in connector endpoints and the snapshot model-card URLs are separately approved in code. The ingestion host allowlist grants no public display rights. Hugging Face Hub API bulk metadata, OpenRouter listings, the Open LLM Leaderboard dataset, gated repositories, and model cards with custom or missing licenses are not used for the shipped snapshot.
 
-On SIGINT or SIGTERM the API starts a bounded shutdown. Interrupted queue jobs can retry, so handle repeated inputs idempotently. A hard kill can delay recovery until heartbeat expiry. Logs and the database should remain private.
+On SIGINT or SIGTERM the API starts a bounded shutdown. Windows uses Ctrl+C, Ctrl+Break, or an IPC `shutdown` message for the same steps, because SIGTERM cannot be caught there. Interrupted queue jobs can retry, so handle repeated inputs idempotently. A hard kill can delay recovery until heartbeat expiry. Logs and the database should remain private.
 
 Database tests are opt-in. Use `ATLAS_TEST_DATABASE_URL` only with an empty, disposable PostgreSQL database whose name ends in `_test`. Tests create tables, write fixtures and exercise worker shutdown. Run `pnpm --filter @model-atlas/api test` with that variable set.
 

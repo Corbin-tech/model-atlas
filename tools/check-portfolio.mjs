@@ -32,6 +32,7 @@ try {
   cpSync("apps/api/dist", hosted ? join(dir, "apps/api/dist") : dir, {
     recursive: true,
   });
+  const windows = process.platform === "win32";
   child = spawn(process.execPath, args, {
     cwd: dir,
     env: {
@@ -40,7 +41,9 @@ try {
       WEB_ORIGIN: origin,
       PORT: String(port),
     },
-    stdio: ["ignore", "ignore", "inherit"],
+    stdio: windows
+      ? ["ignore", "ignore", "inherit", "ipc"]
+      : ["ignore", "ignore", "inherit"],
   });
   exit = once(child, "exit");
   const get = async (name) => {
@@ -134,7 +137,11 @@ try {
     assert.match(await r.text(), /Portfolio mode is read-only/);
   }
 } finally {
-  if (child && child.exitCode === null) child.kill("SIGTERM");
+  if (child && child.exitCode === null) {
+    // Windows force-kills on SIGTERM, so request the API shutdown path instead.
+    if (process.platform === "win32") child.send("shutdown");
+    else child.kill("SIGTERM");
+  }
   const result = await exit;
   rmSync(dir, { recursive: true, force: true });
   assert.equal(result?.[0], 0);
