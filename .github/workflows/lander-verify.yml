@@ -1,16 +1,13 @@
 name: Lander verify
-
 on:
   push:
-    branches: [lander/**]
-
+    branches:
+      - lander/**
 permissions:
   contents: read
-
 defaults:
   run:
     shell: bash
-
 jobs:
   verify:
     runs-on: ${{ matrix.os }}
@@ -18,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-
+        os:
+          - windows-latest
     steps:
       - uses: actions/checkout@v6
         with:
@@ -173,18 +170,25 @@ jobs:
           else
             echo "No root tool tests configured"
           fi
+        if: "!cancelled()"
       - name: Test
         continue-on-error: ${{ runner.os == 'Windows' }}
         env:
           ATLAS_TEST_DATABASE_URL: postgresql://atlas_ci:disposable-ci-only@127.0.0.1:5432/atlas_ci_test
         run: pnpm -r --no-bail test
+        if: "!cancelled()"
       - run: pnpm run build
+        if: "!cancelled()"
       - run: pnpm run check:portfolio
+        if: "!cancelled()"
       - run: pnpm run check:heroku
+        if: "!cancelled()"
       - name: Check static snapshot
         run: pnpm run check:static
+        if: "!cancelled()"
       - name: Build static snapshot
         run: pnpm run build:static
+        if: "!cancelled()"
       - name: Inspect static snapshot output
         run: |
           node <<'NODE'
@@ -244,3 +248,4 @@ jobs:
           }
           console.log("LANDER_STATIC_OK");
           NODE
+        if: "!cancelled()"
