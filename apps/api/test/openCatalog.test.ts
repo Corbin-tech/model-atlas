@@ -19,7 +19,9 @@ describe("sourced open-model catalog", () => {
       expect(model.costPerTaskUsd).toBeNull();
       if (model.parameterCountBillion === null) {
         expect(model.hardwareRequirements).toEqual([]);
+        expect(model.parameterCountSource).toBeNull();
       } else {
+        expect(model.parameterCountSource).not.toBeNull();
         expect(model.hardwareRequirements).toHaveLength(3);
         expect(
           model.hardwareRequirements.every((row) =>
@@ -33,10 +35,20 @@ describe("sourced open-model catalog", () => {
       expect(rows.some((row) => row.metric === "model-card.license")).toBe(
         true,
       );
-      if (model.parameterCountBillion !== null) {
+      if (model.parameterCountSource === "model-card") {
         expect(rows.some((row) => row.metric === "model-card.parameters")).toBe(
           true,
         );
+      }
+      if (model.parameterCountSource === "derived-from-weights-metadata") {
+        const derived = rows.find(
+          (row) => row.metric === "weights-metadata.parameters",
+        );
+        expect(derived?.sourceUrl).toBeTruthy();
+        expect(derived?.basis).toBeTruthy();
+        expect(derived?.value).toMatchObject({
+          method: derived?.basis,
+        });
       }
       if (model.contextWindowTokens !== null) {
         expect(

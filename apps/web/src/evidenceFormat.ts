@@ -44,3 +44,12 @@ export function confidenceLabel(value: number): string {
 export function utcMinute(iso: string) {
   return new Date(iso).toISOString().slice(0, 16).replace("T", " ") + " UTC";
 }
+
+export function parameterCountSourceLabel(
+  source: "model-card" | "derived-from-weights-metadata" | null,
+): string {
+  if (source === "derived-from-weights-metadata")
+    return "derived from weights metadata";
+  if (source === "model-card") return "sourced";
+  return "unknown";
+}

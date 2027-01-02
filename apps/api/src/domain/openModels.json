@@ -25,7 +25,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-17b",
@@ -51,7 +52,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-4b",
@@ -77,7 +79,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-8b",
@@ -103,7 +106,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-14b",
@@ -129,7 +133,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-32b",
@@ -155,7 +160,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-30b-a3b",
@@ -181,7 +187,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-4b-instruct-2507",
@@ -207,7 +214,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-30b-a3b-instruct-2507",
@@ -233,7 +241,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen3-235b-a22b-instruct-2507",
@@ -259,7 +268,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-05b-instruct",
@@ -285,7 +295,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-15b-instruct",
@@ -311,7 +322,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-7b-instruct",
@@ -337,7 +349,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-14b-instruct",
@@ -363,7 +376,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-32b-instruct",
@@ -389,7 +403,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-coder-15b-instruct",
@@ -415,7 +430,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-coder-7b-instruct",
@@ -441,7 +457,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-coder-14b-instruct",
@@ -467,7 +484,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-coder-32b-instruct",
@@ -493,7 +511,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-math-7b-instruct",
@@ -505,7 +524,7 @@
       "huggingFaceId": "Qwen/Qwen2.5-Math-7B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.615617,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -519,7 +538,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "qwen-qwq-32b",
@@ -545,7 +565,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "qwen-qwen25-vl-7b-instruct",
@@ -557,7 +578,7 @@
       "huggingFaceId": "Qwen/Qwen2.5-VL-7B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.292167,
       "contextWindowTokens": 128000,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -571,7 +592,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1-distill-qwen-15b",
@@ -583,7 +605,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 1.777088,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -597,7 +619,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1-distill-qwen-7b",
@@ -609,7 +632,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.615617,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -623,7 +646,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1-distill-qwen-14b",
@@ -635,7 +659,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 14.770034,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -649,7 +673,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1-distill-qwen-32b",
@@ -661,7 +686,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 32.763876,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -675,7 +700,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1-distill-llama-8b",
@@ -687,7 +713,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.030261,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -701,7 +727,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "deepseek-ai-deepseek-r1",
@@ -713,7 +740,7 @@
       "huggingFaceId": "deepseek-ai/DeepSeek-R1",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 684.489846,
       "contextWindowTokens": 163840,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -727,7 +754,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mistral-7b-instruct-v03",
@@ -739,7 +767,7 @@
       "huggingFaceId": "mistralai/Mistral-7B-Instruct-v0.3",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.248024,
       "contextWindowTokens": 32768,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -753,7 +781,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mixtral-8x7b-instruct-v01",
@@ -765,7 +794,7 @@
       "huggingFaceId": "mistralai/Mixtral-8x7B-Instruct-v0.1",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 46.702793,
       "contextWindowTokens": 32768,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -779,7 +808,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mistral-nemo-instruct-2407",
@@ -791,7 +821,7 @@
       "huggingFaceId": "mistralai/Mistral-Nemo-Instruct-2407",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 12.247782,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -805,7 +835,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mistral-small-31-24b-instruct-2503",
@@ -817,7 +848,7 @@
       "huggingFaceId": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 24.011361,
       "contextWindowTokens": null,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -831,7 +862,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mistral-small-24b-instruct-2501",
@@ -857,7 +889,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "mistralai-mathstral-7b-v01",
@@ -869,7 +902,7 @@
       "huggingFaceId": "mistralai/Mathstral-7B-v0.1",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.248024,
       "contextWindowTokens": 32768,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -883,7 +916,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "mistralai-mistral-small-32-24b-instruct-2506",
@@ -895,7 +929,7 @@
       "huggingFaceId": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 24.011361,
       "contextWindowTokens": null,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -909,7 +943,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "microsoft-phi-3-mini-4k-instruct",
@@ -935,7 +970,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-3-mini-128k-instruct",
@@ -961,7 +997,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-35-mini-instruct",
@@ -987,7 +1024,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-4",
@@ -1013,7 +1051,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-4-mini-instruct",
@@ -1039,7 +1078,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-4-mini-reasoning",
@@ -1065,7 +1105,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "microsoft-phi-35-vision-instruct",
@@ -1091,7 +1132,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "allenai-olmo-2-1124-7b-instruct",
@@ -1103,7 +1145,7 @@
       "huggingFaceId": "allenai/OLMo-2-1124-7B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.298617,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1117,7 +1159,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "allenai-olmo-2-1124-13b-instruct",
@@ -1129,7 +1172,7 @@
       "huggingFaceId": "allenai/OLMo-2-1124-13B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 13.716198,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1143,7 +1186,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "allenai-olmo-2-0325-32b-instruct",
@@ -1155,7 +1199,7 @@
       "huggingFaceId": "allenai/OLMo-2-0325-32B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 32.23428,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1169,7 +1213,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "allenai-olmoe-1b-7b-0924-instruct",
@@ -1181,7 +1226,7 @@
       "huggingFaceId": "allenai/OLMoE-1B-7B-0924-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 6.919162,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1195,7 +1240,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfacetb-smollm2-135m-instruct",
@@ -1207,7 +1253,7 @@
       "huggingFaceId": "HuggingFaceTB/SmolLM2-135M-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 0.134515,
       "contextWindowTokens": 8192,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1221,7 +1267,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfacetb-smollm2-360m-instruct",
@@ -1233,7 +1280,7 @@
       "huggingFaceId": "HuggingFaceTB/SmolLM2-360M-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 0.361821,
       "contextWindowTokens": 8192,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1247,7 +1294,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfacetb-smollm2-17b-instruct",
@@ -1259,7 +1307,7 @@
       "huggingFaceId": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 1.711376,
       "contextWindowTokens": 8192,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1273,7 +1321,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfacetb-smollm3-3b",
@@ -1285,7 +1334,7 @@
       "huggingFaceId": "HuggingFaceTB/SmolLM3-3B",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 3.075099,
       "contextWindowTokens": 65536,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1299,7 +1348,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfaceh4-zephyr-7b-beta",
@@ -1311,7 +1361,7 @@
       "huggingFaceId": "HuggingFaceH4/zephyr-7b-beta",
       "license": "mit",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.241732,
       "contextWindowTokens": 32768,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1325,7 +1375,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "huggingfacetb-smolvlm-instruct",
@@ -1337,7 +1388,7 @@
       "huggingFaceId": "HuggingFaceTB/SmolVLM-Instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 2.246273,
       "contextWindowTokens": null,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1351,7 +1402,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "ibm-granite-granite-31-8b-instruct",
@@ -1363,7 +1415,7 @@
       "huggingFaceId": "ibm-granite/granite-3.1-8b-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.170848,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1377,7 +1429,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "ibm-granite-granite-31-2b-instruct",
@@ -1389,7 +1442,7 @@
       "huggingFaceId": "ibm-granite/granite-3.1-2b-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 2.533532,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1403,7 +1456,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "ibm-granite-granite-33-8b-instruct",
@@ -1415,7 +1469,7 @@
       "huggingFaceId": "ibm-granite/granite-3.3-8b-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.170865,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1429,7 +1483,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "ibm-granite-granite-30-8b-instruct",
@@ -1441,7 +1496,7 @@
       "huggingFaceId": "ibm-granite/granite-3.0-8b-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.170848,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1455,7 +1510,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "ibm-granite-granite-40-micro",
@@ -1467,7 +1523,7 @@
       "huggingFaceId": "ibm-granite/granite-4.0-micro",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 3.402836,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1481,7 +1537,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "tinyllama-tinyllama-11b-chat-v10",
@@ -1507,7 +1564,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "tiiuae-falcon-7b-instruct",
@@ -1533,7 +1591,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "tiiuae-falcon-40b-instruct",
@@ -1559,7 +1618,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "model-card"
     },
     {
       "slug": "eleutherai-pythia-69b",
@@ -1571,7 +1631,7 @@
       "huggingFaceId": "EleutherAI/pythia-6.9b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 6.857302,
       "contextWindowTokens": 2048,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1585,7 +1645,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "eleutherai-gpt-neox-20b",
@@ -1597,7 +1658,7 @@
       "huggingFaceId": "EleutherAI/gpt-neox-20b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 20.554568,
       "contextWindowTokens": 2048,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1611,7 +1672,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "snowflake-snowflake-arctic-instruct",
@@ -1623,7 +1685,7 @@
       "huggingFaceId": "Snowflake/snowflake-arctic-instruct",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 478.584609,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1637,7 +1699,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "01-ai-yi-15-9b-chat",
@@ -1649,7 +1712,7 @@
       "huggingFaceId": "01-ai/Yi-1.5-9B-Chat",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 8.829407,
       "contextWindowTokens": 4096,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1663,7 +1726,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "openchat-openchat-35-0106",
@@ -1675,7 +1739,7 @@
       "huggingFaceId": "openchat/openchat-3.5-0106",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.241748,
       "contextWindowTokens": 8192,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1689,7 +1753,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "teknium-openhermes-25-mistral-7b",
@@ -1701,7 +1766,7 @@
       "huggingFaceId": "teknium/OpenHermes-2.5-Mistral-7B",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 7.241748,
       "contextWindowTokens": 32768,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1715,7 +1780,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "openai-gpt-oss-20b",
@@ -1727,7 +1793,7 @@
       "huggingFaceId": "openai/gpt-oss-20b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 20.914757,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1741,7 +1807,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     },
     {
       "slug": "openai-gpt-oss-120b",
@@ -1753,7 +1820,7 @@
       "huggingFaceId": "openai/gpt-oss-120b",
       "license": "apache-2.0",
       "alignment": "unknown",
-      "parameterCountBillion": null,
+      "parameterCountBillion": 116.829157,
       "contextWindowTokens": 131072,
       "hardwareRequirements": [],
       "nicheFits": [],
@@ -1767,7 +1834,8 @@
       "outputTokensPerTask": null,
       "sampleCount": null,
       "measuredAt": "2027-01-02T03:35:49.350Z",
-      "staleAfter": "2027-01-16T03:35:49.350Z"
+      "staleAfter": "2027-01-16T03:35:49.350Z",
+      "parameterCountSource": "derived-from-weights-metadata"
     }
   ],
   "skipped": []

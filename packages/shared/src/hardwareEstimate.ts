@@ -20,7 +20,7 @@ function setupForMemory(memoryGb: number): string {
   return `${Math.ceil(memoryGb / 48)} × 48 GB GPUs`;
 }
 
-/** Returns estimates only from a sourced parameter count. */
+/** Returns estimates only from a known parameter count. */
 export function estimateHardwareRequirements(
   parametersBillion: number,
 ): HardwareRequirement[] {

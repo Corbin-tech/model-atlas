@@ -40,6 +40,18 @@ export const nicheLabels: Record<NicheKey, string> = {
   local: "Local / edge",
 };
 
+export const parameterCountSourceSchema = z.enum([
+  "model-card",
+  "derived-from-weights-metadata",
+]);
+export type ParameterCountSource = z.infer<typeof parameterCountSourceSchema>;
+
+export const parameterCountSourceLabels: Record<ParameterCountSource, string> =
+  {
+    "model-card": "sourced",
+    "derived-from-weights-metadata": "derived from weights metadata",
+  };
+
 export const hardwareRequirementSchema = z.object({
   precision: z.enum(["bf16", "int8", "int4"]),
   memoryGb: z.number().positive(),
@@ -74,6 +86,7 @@ export const modelSummarySchema = z.object({
   license: z.string().min(1),
   alignment: alignmentSchema,
   parameterCountBillion: z.number().positive().nullable(),
+  parameterCountSource: parameterCountSourceSchema.nullable(),
   contextWindowTokens: z.number().int().positive().nullable(),
   hardwareRequirements: z.array(hardwareRequirementSchema),
   nicheFits: z.array(nicheFitSchema),
