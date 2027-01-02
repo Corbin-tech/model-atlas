@@ -1,0 +1,37 @@
+@layer components {
+  .ma-where-to-run {
+    margin-top: var(--space-5);
+  }
+
+  .ma-where-to-run-list {
+    display: grid;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .ma-where-to-run-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .ma-where-to-run-link {
+    color: var(--ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ma-where-to-run-summary {
+    color: var(--ink-secondary);
+    font-size: var(--text-caption);
+  }
+
+  .ma-where-to-run a {
+    color: var(--ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

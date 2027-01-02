@@ -9,13 +9,26 @@ export const dashboardSections = [
 const activeSection = ref("models");
 
 export function useDashboardSection() {
-  function setSection(section: string): void {
+  async function focusWhenReady(focusId: string): Promise<void> {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      await nextTick();
+      const target = document.getElementById(focusId);
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => {
+          resolve();
+        });
+      });
+    }
+  }
+
+  function setSection(section: string, focusId = "evidence-snapshot"): void {
     activeSection.value = section;
-    void nextTick(() => {
-      const target = document.getElementById("evidence-snapshot");
-      target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: "start" });
-    });
+    void focusWhenReady(focusId);
   }
 
   return { activeSection, dashboardSections, setSection };

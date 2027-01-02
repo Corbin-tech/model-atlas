@@ -3,10 +3,15 @@ import UiButton from "../ui/UiButton.vue";
 
 const emit = defineEmits<{
   selectSection: [section: string];
+  openDisclosure: [];
 }>();
 
 function selectSection(section: string): void {
   emit("selectSection", section);
+}
+
+function openDisclosure(): void {
+  emit("openDisclosure");
 }
 </script>
 
@@ -85,6 +90,9 @@ function selectSection(section: string): void {
           </UiButton>
           <UiButton variant="footer" @click="selectSection('methodology')">
             Data provenance
+          </UiButton>
+          <UiButton variant="footer" @click="openDisclosure">
+            Affiliate disclosure
           </UiButton>
         </nav>
         <nav class="ma-footer-group" aria-label="Connect with Corbin-tech">
