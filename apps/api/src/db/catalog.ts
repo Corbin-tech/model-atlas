@@ -1,4 +1,4 @@
-import { desc } from "drizzle-orm";
+import { desc, sql } from "drizzle-orm";
 import type {
   CatalogSnapshot,
   ModelSummary,
@@ -27,7 +27,61 @@ import {
   type ProviderOfferRow,
 } from "./schema";
 
-function toModel(row: ModelRow): ModelSummary {
+type CatalogModelRow = Omit<ModelRow, "parameterCountSource"> & {
+  parameterCountSource?: string | null;
+};
+
+async function hasParameterCountSource(db: Database): Promise<boolean> {
+  const result = await db.execute(sql`
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'models'
+      and column_name = 'parameter_count_source'
+  `);
+  return result.rows.length > 0;
+}
+
+async function readModelRows(db: Database): Promise<CatalogModelRow[]> {
+  if (await hasParameterCountSource(db)) {
+    return db.select().from(models).orderBy(desc(models.intelligenceIndex));
+  }
+  const rows = await db
+    .select({
+      id: models.id,
+      slug: models.slug,
+      name: models.name,
+      creator: models.creator,
+      country: models.country,
+      modality: models.modality,
+      openWeights: models.openWeights,
+      huggingFaceId: models.huggingFaceId,
+      license: models.license,
+      alignment: models.alignment,
+      parameterCountBillion: models.parameterCountBillion,
+      contextWindowTokens: models.contextWindowTokens,
+      hardwareRequirements: models.hardwareRequirements,
+      nicheFits: models.nicheFits,
+      intelligenceIndex: models.intelligenceIndex,
+      codingIndex: models.codingIndex,
+      safetyIndex: models.safetyIndex,
+      cyberIndex: models.cyberIndex,
+      decisionIndex: models.decisionIndex,
+      costPerTaskUsd: models.costPerTaskUsd,
+      timePerTaskMinutes: models.timePerTaskMinutes,
+      outputTokensPerTask: models.outputTokensPerTask,
+      sampleCount: models.sampleCount,
+      measuredAt: models.measuredAt,
+      staleAfter: models.staleAfter,
+      createdAt: models.createdAt,
+      updatedAt: models.updatedAt,
+    })
+    .from(models)
+    .orderBy(desc(models.intelligenceIndex));
+  return rows.map((row) => ({ ...row, parameterCountSource: null }));
+}
+
+function toModel(row: CatalogModelRow): ModelSummary {
   return {
     slug: row.slug,
     name: row.name,
@@ -42,8 +96,9 @@ function toModel(row: ModelRow): ModelSummary {
     parameterCountSource:
       row.parameterCountBillion === null
         ? null
-        : (parameterCountSourceSchema.safeParse(row.parameterCountSource)
-            .data ?? "model-card"),
+        : (parameterCountSourceSchema.safeParse(
+            row.parameterCountSource ?? null,
+          ).data ?? "model-card"),
     contextWindowTokens: row.contextWindowTokens,
     hardwareRequirements: hardwareRequirementsSchema.parse(
       row.hardwareRequirements ?? [],
@@ -92,7 +147,7 @@ export class PostgresCatalogReader implements CatalogReader {
 
   async snapshot(): Promise<CatalogSnapshot> {
     const [modelRows, offerRows, releaseRows] = await Promise.all([
-      this.db.select().from(models).orderBy(desc(models.intelligenceIndex)),
+      readModelRows(this.db),
       this.db.select().from(providerOffers),
       this.db.select().from(modelReleases),
     ]);
