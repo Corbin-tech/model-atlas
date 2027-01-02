@@ -172,7 +172,7 @@ for (const id of candidates) {
       config = null;
     }
   }
-  const facts = parseModelCard(readme, config);
+  const facts = parseModelCard(readme, config, id);
   if (!isPermissiveLicense(facts.license) || !facts.modality) {
     skipped.push({
       id,
@@ -196,6 +196,8 @@ for (const id of candidates) {
     license: facts.license,
     alignment: "unknown",
     parameterCountBillion: facts.parameterCountBillion,
+    parameterCountSource:
+      facts.parameterCountBillion === null ? null : "model-card",
     contextWindowTokens: facts.contextWindowTokens,
     hardwareRequirements: [],
     nicheFits: [],

@@ -29,6 +29,7 @@ export const models = pgTable(
       enum: ["base", "aligned", "abliterated", "uncensored", "unknown"],
     }),
     parameterCountBillion: doublePrecision("parameter_count_billion"),
+    parameterCountSource: text("parameter_count_source"),
     contextWindowTokens: integer("context_window_tokens"),
     hardwareRequirements: jsonb("hardware_requirements"),
     nicheFits: jsonb("niche_fits"),

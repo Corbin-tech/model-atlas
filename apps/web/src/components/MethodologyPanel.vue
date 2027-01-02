@@ -47,8 +47,10 @@ const latest = computed(() => {
         <p class="ma-copy">
           {{ benchmark?.version }} · The catalog leaves scores empty until a
           sourced measurement exists. Memory figures are estimates from a
-          sourced parameter count: ceil(parameters × bytes/param × 1.15 + 2 GB),
-          with 0.5 / 1 / 2 bytes per parameter for INT4, INT8 and BF16.
+          sourced or derived parameter count: ceil(parameters × bytes/param ×
+          1.15 + 2 GB), with 0.5 / 1 / 2 bytes per parameter for INT4, INT8 and
+          BF16. Derived counts are labeled “derived from weights metadata” and
+          cite the repository index, safetensors header or config file used.
         </p>
         <p class="ma-copy">
           Circles mark efficient models. For each diamond, another filtered

@@ -7,6 +7,8 @@ import {
   minimumHardwareRequirement,
   nicheLabels,
   topNicheFit,
+  exactParameterCountLabel,
+  formatParameterCount,
   type ModelSummary,
 } from "@model-atlas/shared";
 import { knownFigure, scoreLabel } from "../evidenceFormat";
@@ -80,8 +82,14 @@ function alignmentClass(model: ModelSummary): string {
 
 function parameters(model: ModelSummary): string {
   return model.parameterCountBillion
-    ? `${model.parameterCountBillion}B params`
+    ? `${formatParameterCount(model.parameterCountBillion)} params`
     : "parameters unreviewed";
+}
+
+function parameterTitle(model: ModelSummary): string | undefined {
+  return model.parameterCountBillion
+    ? exactParameterCountLabel(model.parameterCountBillion)
+    : undefined;
 }
 </script>
 
@@ -165,7 +173,7 @@ function parameters(model: ModelSummary): string {
               >
                 {{ model.name }}
               </button>
-              <span class="ma-model-meta"
+              <span class="ma-model-meta" :title="parameterTitle(model)"
                 >{{ model.creator }} · {{ model.license }} ·
                 {{ parameters(model) }}</span
               >

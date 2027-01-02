@@ -7,6 +7,9 @@ import {
   paretoFrontier,
   shortlist,
   estimateHardwareRequirements,
+  exactParameterCountLabel,
+  formatParameterCount,
+  parameterCountSourceLabels,
   type ModelSummary,
 } from "../src/index";
 
@@ -22,6 +25,7 @@ function model(overrides: Partial<ModelSummary>): ModelSummary {
     license: "apache-2.0",
     alignment: "aligned",
     parameterCountBillion: 32,
+    parameterCountSource: "model-card",
     contextWindowTokens: 32768,
     hardwareRequirements: [
       {
@@ -110,6 +114,28 @@ describe("benchmark helpers", () => {
     expect(
       shortlist([unknown], "any", 20, Infinity, { hideUnknownMemory: true }),
     ).toEqual([]);
+  });
+
+  it("formats parameter counts for display without changing stored precision", () => {
+    expect(formatParameterCount(684.489846)).toBe("684B");
+    expect(formatParameterCount(46.702793)).toBe("46.7B");
+    expect(formatParameterCount(7.615617)).toBe("7.62B");
+    expect(formatParameterCount(0.134515)).toBe("135M");
+    expect(formatParameterCount(4)).toBe("4.00B");
+    expect(formatParameterCount(0.6)).toBe("600M");
+    expect(formatParameterCount(8)).toBe("8.00B");
+    expect(formatParameterCount(32.763876)).toBe("32.8B");
+    expect(formatParameterCount(0)).toBe("unknown");
+    expect(formatParameterCount(Number.NaN)).toBe("unknown");
+    expect(formatParameterCount(1e21)).toMatch(/B$/);
+    expect(exactParameterCountLabel(684.489846)).toBe("684.489846B exact");
+  });
+
+  it("labels derived parameter counts separately from sourced figures", () => {
+    expect(parameterCountSourceLabels["model-card"]).toBe("sourced");
+    expect(parameterCountSourceLabels["derived-from-weights-metadata"]).toBe(
+      "derived from weights metadata",
+    );
   });
 
   it("estimates memory only from a parameter count", () => {

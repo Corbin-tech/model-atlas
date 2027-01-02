@@ -10,6 +10,7 @@ export const sample = modelSummarySchema.parse({
   license: "mit",
   alignment: "aligned",
   parameterCountBillion: 4,
+  parameterCountSource: "model-card",
   contextWindowTokens: 8192,
   hardwareRequirements: [
     { precision: "int4", memoryGb: 4, setup: "GPU", note: "estimate" },

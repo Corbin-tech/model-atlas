@@ -3,6 +3,7 @@ import {
   cardUrl,
   isPermissiveLicense,
   parseModelCard,
+  statedParametersForModel,
 } from "../src/domain/modelCard";
 
 const qwenCard = `---
@@ -158,6 +159,80 @@ A vision-language checkpoint.
       parseModelCard("plain", { architectures: ["OtherModel"] }).modality,
     ).toBeNull();
     expect(parseModelCard("plain", "nope").contextWindowTokens).toBeNull();
+  });
+
+  it("reads a unique this-model total from a card table or named line", () => {
+    expect(
+      statedParametersForModel(
+        "| **Model** | **#Total Params** | **#Activated Params** |\n| DeepSeek-R1   | 671B | 37B |  128K   |",
+        "deepseek-ai/DeepSeek-R1",
+      ),
+    ).toBe(671);
+    expect(
+      statedParametersForModel(
+        "- `gpt-oss-20b` — local use cases (21B parameters with 3.6B active parameters)\n- `gpt-oss-120b` — (117B parameters with 5.1B active parameters)",
+        "openai/gpt-oss-20b",
+      ),
+    ).toBe(21);
+    expect(
+      parseModelCard(
+        `---
+license: mit
+pipeline_tag: text-generation
+---
+# DeepSeek-R1
+| **Model** | **#Total Params** | **#Activated Params** |
+| DeepSeek-R1   | 671B | 37B |
+`,
+        null,
+        "deepseek-ai/DeepSeek-R1",
+      ).parameterCountBillion,
+    ).toBe(671);
+  });
+
+  it("reads exact, billion-word and total-parameter card statements", () => {
+    expect(
+      statedParametersForModel(
+        "| n<sub>parameters</sub> | 20554567680 |",
+        "EleutherAI/gpt-neox-20b",
+      ),
+    ).toBe(20.55456768);
+    expect(
+      statedParametersForModel(
+        "With 24 billion parameters, this model achieves top-tier capabilities.",
+        "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+      ),
+    ).toBe(24);
+    expect(
+      statedParametersForModel(
+        "a Mixture-of-Experts LLM with 1B active and 7B total parameters",
+        "allenai/OLMoE-1B-7B-0924-Instruct",
+      ),
+    ).toBe(7);
+    expect(
+      statedParametersForModel(
+        "resulting in 480B total and 17B active parameters",
+        "Snowflake/snowflake-arctic-instruct",
+      ),
+    ).toBe(480);
+    expect(
+      statedParametersForModel(
+        "| current Pythia suffix | old suffix | total params | non-embedding params |\n| 6.9B | 6.7B | 6,857,302,016 | 6,444,163,072 |",
+        "EleutherAI/pythia-6.9b",
+      ),
+    ).toBe(6.857302016);
+    expect(
+      statedParametersForModel("no totals here", "example/model"),
+    ).toBeNull();
+  });
+
+  it("does not take a teacher or sibling total from another model row", () => {
+    expect(
+      statedParametersForModel(
+        "| **Model** | **#Total Params** | **#Activated Params** |\n| DeepSeek-R1   | 671B | 37B |",
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      ),
+    ).toBeNull();
   });
 
   it("accepts only the reviewed permissive license identifiers", () => {

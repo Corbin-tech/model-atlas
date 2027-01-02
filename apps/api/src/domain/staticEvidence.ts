@@ -8,29 +8,55 @@ import type { EvidenceReader, ModelEvidenceRows } from "./evidence";
 import { openModelObservations } from "./openCatalogEvidence";
 import snapshot from "./openModels.json";
 
-const source: EvidenceSourceStatus = {
-  key: "model-card",
-  name: "Model repository card",
-  sourceType: "primary_page",
-  permissionBasis: "open_license",
-  license: "repository-declared-permissive",
-  trustTier: "author-declared-card",
-  parserVersion: "model-card-v1",
-  url: null,
-  lastFetchedAt: snapshot.generatedAt,
-  lastAttemptAt: snapshot.generatedAt,
-  lastObservationChangeAt: snapshot.generatedAt,
-  isStale: false,
-  latestContentHash: null,
-  documentCount: openModelObservations.length,
-  observationCount: openModelObservations.length,
-  lastJobStatus: "succeeded",
-};
+function sourceStatus(
+  key: string,
+  name: string,
+  sourceType: string,
+  parserVersion: string,
+): EvidenceSourceStatus {
+  const rows = openModelObservations.filter((row) => row.sourceKey === key);
+  return {
+    key,
+    name,
+    sourceType,
+    permissionBasis: "open_license",
+    license: "repository-declared-permissive",
+    trustTier:
+      key === "weights-metadata"
+        ? "derived-from-weights-metadata"
+        : "author-declared-card",
+    parserVersion,
+    url: null,
+    lastFetchedAt: snapshot.generatedAt,
+    lastAttemptAt: snapshot.generatedAt,
+    lastObservationChangeAt: snapshot.generatedAt,
+    isStale: false,
+    latestContentHash: null,
+    documentCount: rows.length,
+    observationCount: rows.length,
+    lastJobStatus: "succeeded",
+  };
+}
+
+const sources: EvidenceSourceStatus[] = [
+  sourceStatus(
+    "model-card",
+    "Model repository card",
+    "primary_page",
+    "model-card-v1",
+  ),
+  sourceStatus(
+    "weights-metadata",
+    "Weights metadata",
+    "derived-from-weights-metadata",
+    "weights-metadata-v1",
+  ),
+];
 
 export class StaticEvidenceReader implements EvidenceReader {
   overview(): Promise<EvidenceOverview> {
     return Promise.resolve({
-      sources: [source],
+      sources,
       changes: [],
       observations: openModelObservations.slice(0, 12),
       generatedAt: snapshot.generatedAt,
