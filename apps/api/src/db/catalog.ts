@@ -10,6 +10,7 @@ import {
   hardwareRequirementsSchema,
   intelligenceBenchmark,
   nicheFitsSchema,
+  parameterCountSourceSchema,
 } from "@model-atlas/shared";
 import type { CatalogReader } from "../domain/catalog";
 import {
@@ -38,6 +39,11 @@ function toModel(row: ModelRow): ModelSummary {
     license: row.license ?? "unreviewed",
     alignment: alignmentSchema.parse(row.alignment ?? "unknown"),
     parameterCountBillion: row.parameterCountBillion,
+    parameterCountSource:
+      row.parameterCountBillion === null
+        ? null
+        : (parameterCountSourceSchema.safeParse(row.parameterCountSource)
+            .data ?? "model-card"),
     contextWindowTokens: row.contextWindowTokens,
     hardwareRequirements: hardwareRequirementsSchema.parse(
       row.hardwareRequirements ?? [],

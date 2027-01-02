@@ -133,6 +133,7 @@ export function withReviewedEvidence(
         parameterCountBillion: fieldSources.parameterCountBillion.value.parse(
           parameters.observedValue,
         ),
+        parameterCountSource: "model-card",
       }),
     },
     evidence: {

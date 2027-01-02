@@ -196,6 +196,8 @@ for (const id of candidates) {
     license: facts.license,
     alignment: "unknown",
     parameterCountBillion: facts.parameterCountBillion,
+    parameterCountSource:
+      facts.parameterCountBillion === null ? null : "model-card",
     contextWindowTokens: facts.contextWindowTokens,
     hardwareRequirements: [],
     nicheFits: [],

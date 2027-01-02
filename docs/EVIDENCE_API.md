@@ -30,7 +30,7 @@ Benchmark evidence can be reviewed, but it never changes a score. Atlas has no a
 
 Show a value as reviewed only if `applied` is `true`. `observedValue` is what the source stated. It can differ from the catalog value when `applied` is `false`. `isStale` is `true` if no fetch confirmed the observation for 14 days.
 
-The portfolio snapshot stores model-card observations for license, parameter count and context length. Those observations stay `pending_review` until a reviewer approves them. Scores, prices and hardware stay empty when no permitted source states them.
+The portfolio snapshot stores model-card observations for license, parameter count and context length. When a card does not state a parameter count, a separate `weights-metadata` source may record a derived count with the method (`index-total-size`, `safetensors-header` or `config-architecture`) and the exact file URL. Those observations stay `pending_review` until a reviewer approves them. Scores, prices and hardware stay empty when no permitted source states them.
 
 ## Procedures
 

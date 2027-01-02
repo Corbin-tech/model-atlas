@@ -158,6 +158,7 @@ it("distinguishes unavailable evidence from an empty register and labels creator
   expect(empty).toContain("No sources returned");
   expect(empty).toContain("Latest release per creator");
   expect(empty).toContain(intelligenceBenchmark.version);
+  expect(empty).toContain("derived from weights metadata");
 });
 it("queries by slug and retries after a missing detail", async () => {
   const query = vi

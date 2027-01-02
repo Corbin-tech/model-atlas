@@ -115,7 +115,8 @@ const {
       >
       <span
         >Scores stay “no score yet” until a sourced measurement exists. Memory
-        figures marked estimate come from a sourced parameter count.</span
+        figures marked estimate come from a sourced or derived parameter
+        count.</span
       >
     </div>
     <section class="ma-metrics" aria-label="Catalog summary">

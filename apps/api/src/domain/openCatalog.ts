@@ -8,14 +8,21 @@ import {
 import snapshot from "./openModels.json";
 import { catalogEvidenceFor } from "./openCatalogEvidence";
 
+export function hardwareForParameterCount(
+  parameterCountBillion: number | null,
+): ModelSummary["hardwareRequirements"] {
+  return parameterCountBillion === null
+    ? []
+    : estimateHardwareRequirements(parameterCountBillion);
+}
+
 export const openModels: ModelSummary[] = snapshot.models.map((model) => {
   const parsed = modelSummarySchema.parse(model);
   return {
     ...parsed,
-    hardwareRequirements:
-      parsed.parameterCountBillion === null
-        ? []
-        : estimateHardwareRequirements(parsed.parameterCountBillion),
+    hardwareRequirements: hardwareForParameterCount(
+      parsed.parameterCountBillion,
+    ),
   };
 });
 
