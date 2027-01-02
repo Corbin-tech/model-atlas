@@ -34,7 +34,8 @@ export function useCatalogFilters(catalog: Ref<ModelSummary[]>) {
       ...new Set([
         ...catalog.value
           .filter((m) => m.openWeights)
-          .map((model) => model.costPerTaskUsd),
+          .map((model) => model.costPerTaskUsd)
+          .filter((cost): cost is number => cost !== null),
         ...(budget.value === "any" ? [] : [Number(budget.value)]),
       ]),
     ]

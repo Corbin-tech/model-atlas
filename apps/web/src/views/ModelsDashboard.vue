@@ -17,8 +17,8 @@ import ProviderOffers from "../components/ProviderOffers.vue";
 import MetricCard from "../ui/MetricCard.vue";
 import UiSelect from "../ui/UiSelect.vue";
 import UiTabs from "../ui/UiTabs.vue";
-import { isLowSample, minimumHardwareRequirement } from "@model-atlas/shared";
 import { useDashboardSection } from "../composables/useDashboardSection";
+import { useCatalogSummary } from "../composables/useCatalogSummary";
 
 const {
   snapshot,
@@ -73,29 +73,13 @@ watch(
   },
   { once: true, flush: "post" },
 );
-const staleCount = computed(
-  () =>
-    models.value.filter((m) => Date.parse(m.staleAfter) < Date.now()).length,
-);
-const lowSampleCount = computed(() => models.value.filter(isLowSample).length);
-const bestCyber = computed(() =>
-  Math.max(...models.value.map((model) => model.cyberIndex), 0),
-);
-const unrestrictedCount = computed(
-  () =>
-    models.value.filter(
-      (model) =>
-        model.alignment === "abliterated" || model.alignment === "uncensored",
-    ).length,
-);
-const minimumMemory = computed(() => {
-  const memory = models.value
-    .map(
-      (model) => minimumHardwareRequirement(model, precision.value)?.memoryGb,
-    )
-    .filter((value): value is number => value !== undefined);
-  return memory.length > 0 ? Math.min(...memory) : 0;
-});
+const {
+  staleCount,
+  lowSampleCount,
+  bestCyber,
+  unrestrictedCount,
+  minimumMemory,
+} = useCatalogSummary(models, precision);
 </script>
 
 <template>
@@ -116,7 +100,7 @@ const minimumMemory = computed(() => {
     <div id="evidence-snapshot" tabindex="-1" class="ma-summary" role="status">
       <span class="ma-badge ma-badge--primary"
         >{{
-          snapshot.isDemo ? "Frozen demo snapshot" : "Illustrative measurements"
+          snapshot.isDemo ? "Sourced catalog snapshot" : "Database catalog"
         }}
         · {{ snapshot.benchmark.version }}</span
       >
@@ -128,8 +112,8 @@ const minimumMemory = computed(() => {
         {{ lowSampleCount }} below 30 samples</span
       >
       <span
-        >Scores and costs are illustrative. Generation time does not refresh
-        measurements. Stale rows remain in comparisons.</span
+        >Scores and costs stay unknown until a sourced measurement exists.
+        Generation time does not refresh measurements.</span
       >
     </div>
     <section class="ma-metrics" aria-label="Catalog summary">
@@ -140,8 +124,8 @@ const minimumMemory = computed(() => {
       />
       <MetricCard
         label="Best cyber index"
-        :value="models.length ? String(bestCyber) : '—'"
-        detail="illustrative measurement"
+        :value="bestCyber === null ? '—' : String(bestCyber)"
+        detail="unknown until a sourced score exists"
       />
       <MetricCard
         label="Abliterated / uncensored"
@@ -165,7 +149,7 @@ const minimumMemory = computed(() => {
           <article class="ma-card ma-card--span12">
             <div class="ma-card-header">
               <h3 class="ma-card-title">Open model catalog</h3>
-              <span class="ma-badge ma-badge--primary">Illustrative demo</span>
+              <span class="ma-badge ma-badge--primary">Sourced catalog</span>
             </div>
             <div class="ma-toolbar">
               <input
@@ -237,9 +221,7 @@ const minimumMemory = computed(() => {
           <article class="ma-card ma-card--span12">
             <div class="ma-card-header">
               <h3 class="ma-card-title">Best models by niche</h3>
-              <span class="ma-badge ma-badge--primary"
-                >Illustrative scores</span
-              >
+              <span class="ma-badge ma-badge--primary">Unscored niches</span>
             </div>
             <NicheLeaders :precision="precision" :models="models" />
           </article>

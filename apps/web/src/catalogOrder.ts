@@ -44,21 +44,21 @@ export function orderedModels(
       case "alignment":
         return m.alignment;
       case "intelligence":
-        return m.intelligenceIndex;
+        return m.intelligenceIndex ?? undefined;
       case "cyber":
-        return m.cyberIndex;
+        return m.cyberIndex ?? undefined;
       case "coding":
-        return m.codingIndex;
+        return m.codingIndex ?? undefined;
       case "safety":
-        return m.safetyIndex;
+        return m.safetyIndex ?? undefined;
       case "decision":
-        return m.decisionIndex;
+        return m.decisionIndex ?? undefined;
       case "time":
-        return m.timePerTaskMinutes;
+        return m.timePerTaskMinutes ?? undefined;
       case "country":
         return m.country === "unreviewed" ? undefined : m.country;
       case "cost":
-        return m.costPerTaskUsd;
+        return m.costPerTaskUsd ?? undefined;
       case "memory":
         return minimumHardwareRequirement(m, precision)?.memoryGb;
       case "measured":

@@ -1,3 +1,7 @@
+export function knownFigure(value: number | null | undefined): string {
+  return typeof value === "number" ? String(value) : "unknown";
+}
+
 export function shortValue(value: unknown): string {
   if (value === null || value === undefined) return "—";
   if (typeof value === "number") {

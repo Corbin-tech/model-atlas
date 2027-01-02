@@ -40,14 +40,13 @@ const latest = computed(() => {
         <h3 class="ma-card-title">
           {{ benchmark?.name ?? "Benchmark methodology" }}
         </h3>
-        <span class="ma-badge ma-badge--warning">illustrative index</span>
+        <span class="ma-badge ma-badge--warning">unscored</span>
       </div>
       <div class="ma-card-body">
         <p class="ma-copy">
-          {{ benchmark?.version }} · The catalog shows illustrative scores. The
-          API lists evaluation names but supplies no scoring formula, weights or
-          source records for individual scores. Memory figures are planning
-          estimates.
+          {{ benchmark?.version }} · The catalog leaves scores empty until a
+          sourced measurement exists. Memory figures stay empty until a source
+          states them.
         </p>
         <p class="ma-copy">
           Circles mark efficient models. For each diamond, another filtered
@@ -55,7 +54,7 @@ const latest = computed(() => {
           less. Low sample means fewer than 30 samples. Stale means the model’s
           freshness deadline has passed.
         </p>
-        <h4>Demo evaluations</h4>
+        <h4>Evaluations</h4>
         <ol class="ma-method-list">
           <li
             v-for="evaluation in benchmark?.evaluations ?? []"
@@ -80,7 +79,7 @@ const latest = computed(() => {
           <caption class="ma-caption">
             <span>
               Most recent recorded release for each creator. Dates, scores and
-              costs are illustrative. Catalog filters do not apply.
+              costs stay unknown without a source. Catalog filters do not apply.
             </span>
           </caption>
           <thead>

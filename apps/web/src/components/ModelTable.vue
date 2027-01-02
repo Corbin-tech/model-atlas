@@ -2,12 +2,14 @@
 import { computed } from "vue";
 import {
   alignmentLabels,
+  isKnownNumber,
   isLowSample,
   minimumHardwareRequirement,
   nicheLabels,
   topNicheFit,
   type ModelSummary,
 } from "@model-atlas/shared";
+import { knownFigure } from "../evidenceFormat";
 
 import {
   columns,
@@ -50,11 +52,15 @@ const props = defineProps<{
   precision: string;
 }>();
 
-const bestIntelligence = computed(() =>
-  Math.max(...props.models.map((model) => model.intelligenceIndex), 0),
-);
+const bestIntelligence = computed(() => {
+  const scores = props.models
+    .map((model) => model.intelligenceIndex)
+    .filter(isKnownNumber);
+  return scores.length ? Math.max(...scores) : null;
+});
 
-function scoreClass(score: number): string {
+function scoreClass(score: number | null): string {
+  if (score === null) return "ma-index";
   if (score >= 70) return "ma-index ma-index--high";
   if (score >= 50) return "ma-index ma-index--mid";
   return "ma-index ma-index--low";
@@ -90,8 +96,8 @@ function parameters(model: ModelSummary): string {
     <table class="ma-table">
       <caption class="ma-caption">
         <span>
-          Illustrative results · Select a column button to sort or a model name
-          for details. Scroll horizontally for more metrics.
+          Sourced catalog · Select a column button to sort or a model name for
+          details. Scroll horizontally for more metrics.
         </span>
       </caption>
       <thead>
@@ -173,19 +179,27 @@ function parameters(model: ModelSummary): string {
           <td
             class="num"
             :class="{
-              'ma-cell-best': model.intelligenceIndex === bestIntelligence,
+              'ma-cell-best':
+                model.intelligenceIndex !== null &&
+                model.intelligenceIndex === bestIntelligence,
             }"
           >
             <span :class="scoreClass(model.intelligenceIndex)">{{
-              model.intelligenceIndex
+              knownFigure(model.intelligenceIndex)
             }}</span>
           </td>
           <td class="num">
             <span :class="scoreClass(model.cyberIndex)">{{
-              model.cyberIndex
+              knownFigure(model.cyberIndex)
             }}</span>
           </td>
-          <td class="num">${{ model.costPerTaskUsd }}</td>
+          <td class="num">
+            {{
+              model.costPerTaskUsd === null
+                ? "unknown"
+                : "$" + model.costPerTaskUsd
+            }}
+          </td>
           <td>
             <div v-if="topNicheFit(model)" class="ma-model-cell">
               <span class="ma-model-name">
@@ -213,14 +227,16 @@ function parameters(model: ModelSummary): string {
             </div>
             <span v-else class="ma-model-meta">unreviewed</span>
           </td>
-          <td class="num">{{ model.codingIndex }}</td>
-          <td class="num">{{ model.safetyIndex }}</td>
-          <td class="num">{{ model.decisionIndex }}</td>
-          <td class="num">{{ model.timePerTaskMinutes }}</td>
+          <td class="num">{{ knownFigure(model.codingIndex) }}</td>
+          <td class="num">{{ knownFigure(model.safetyIndex) }}</td>
+          <td class="num">{{ knownFigure(model.decisionIndex) }}</td>
+          <td class="num">{{ knownFigure(model.timePerTaskMinutes) }}</td>
           <td>{{ model.country }}</td>
           <td>
             <div class="ma-model-meta">
-              {{ model.measuredAt.slice(0, 10) }} · n={{ model.sampleCount }}
+              {{ model.measuredAt.slice(0, 10) }} · n={{
+                knownFigure(model.sampleCount)
+              }}
             </div>
             <span v-if="isStale(model)" class="ma-badge ma-badge--warning"
               >stale</span

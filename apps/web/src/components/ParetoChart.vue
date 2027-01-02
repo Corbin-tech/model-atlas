@@ -7,6 +7,12 @@ const props = defineProps<{
   models: ModelSummary[];
   selected: string;
 }>();
+const scored = computed(() =>
+  props.models.filter(
+    (model) =>
+      model.costPerTaskUsd !== null && model.intelligenceIndex !== null,
+  ),
+);
 
 const width = 480;
 const height = 300;
@@ -17,7 +23,7 @@ const xScale = computed(() =>
   scaleLinear()
     .domain([
       0,
-      Math.max(...props.models.map((model) => model.costPerTaskUsd)) || 1,
+      Math.max(...scored.value.map((model) => model.costPerTaskUsd ?? 0)) || 1,
     ])
     .nice(5)
     .range([paddingX, width - paddingX]),
@@ -27,11 +33,13 @@ const yScale = computed(() =>
     .domain([
       Math.max(
         0,
-        Math.min(...props.models.map((model) => model.intelligenceIndex)) - 5,
+        Math.min(...scored.value.map((model) => model.intelligenceIndex ?? 0)) -
+          5,
       ),
       Math.min(
         100,
-        Math.max(...props.models.map((model) => model.intelligenceIndex)) + 5,
+        Math.max(...scored.value.map((model) => model.intelligenceIndex ?? 0)) +
+          5,
       ),
     ])
     .nice(5)
@@ -39,12 +47,12 @@ const yScale = computed(() =>
 );
 const costFormat = format("~g");
 
-function x(cost: number): number {
-  return xScale.value(cost);
+function x(cost: number | null): number {
+  return xScale.value(cost ?? 0);
 }
 
-function y(index: number): number {
-  return yScale.value(index);
+function y(index: number | null): number {
+  return yScale.value(index ?? 0);
 }
 
 function isFrontier(model: ModelSummary): boolean {
@@ -81,7 +89,7 @@ function costLabel(tick: number): string {
       class="ma-chart"
       :viewBox="`0 0 ${width} ${height}`"
       role="img"
-      aria-label="Illustrative intelligence versus cost per task in US dollars"
+      aria-label="Intelligence versus cost per task in US dollars"
     >
       <line
         v-for="tick in intelligenceTicks"
@@ -146,7 +154,7 @@ function costLabel(tick: number): string {
       <text class="ma-chart-text" :x="4" :y="18">Intelligence / 100</text>
       <path v-if="frontierRegion" class="ma-chart-region" :d="frontierRegion" />
       <path v-if="frontierLine" class="ma-chart-line" :d="frontierLine" />
-      <g v-for="model in models" :key="model.slug">
+      <g v-for="model in scored" :key="model.slug">
         <circle
           v-if="model.slug === selected"
           class="ma-selected-ring"

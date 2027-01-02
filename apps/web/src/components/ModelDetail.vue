@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { alignmentLabels, isLowSample, nicheLabels } from "@model-atlas/shared";
+import { knownFigure } from "../evidenceFormat";
 import { useModelDetail } from "../composables/useModelDetail";
 import UiButton from "../ui/UiButton.vue";
 import { utcMinute as utc } from "../evidenceFormat";
@@ -50,7 +51,7 @@ onBeforeUnmount(() => dialog.value?.close());
       </div>
       <p v-else-if="!model || !detail" role="status">Loading model details…</p>
       <template v-else>
-        <span class="ma-badge ma-badge--primary">Illustrative demo</span>
+        <span class="ma-badge ma-badge--primary">Sourced catalog</span>
         <span
           v-if="Date.parse(model.staleAfter) < Date.now()"
           class="ma-badge ma-badge--warning"
@@ -66,20 +67,30 @@ onBeforeUnmount(() => dialog.value?.close());
         <p>Repository ID · {{ model.huggingFaceId }}</p>
         <h3>{{ detail.benchmark.name }} · {{ detail.benchmark.version }}</h3>
         <p class="ma-copy">
-          No source is linked to these scores. {{ model.sampleCount }} samples ·
-          measured {{ utc(model.measuredAt) }} · stale after
-          {{ utc(model.staleAfter) }}
+          Card figures were read {{ utc(model.measuredAt) }} · stale after
+          {{ utc(model.staleAfter) }}. Scores stay unknown without a sourced
+          measurement.
         </p>
         <p>
-          Intelligence {{ model.intelligenceIndex }} · Coding
-          {{ model.codingIndex }} · Cyber {{ model.cyberIndex }} · Safety
-          {{ model.safetyIndex }} · Decision {{ model.decisionIndex }}
+          Parameters {{ knownFigure(model.parameterCountBillion) }}B · Context
+          {{ knownFigure(model.contextWindowTokens) }} tokens
         </p>
         <p>
-          Demo task · ${{ model.costPerTaskUsd }} USD ·
-          {{ model.timePerTaskMinutes }} min ·
-          {{ model.outputTokensPerTask }} output tokens. Task cost is
-          independent of the provider rates below.
+          Intelligence {{ knownFigure(model.intelligenceIndex) }} · Coding
+          {{ knownFigure(model.codingIndex) }} · Cyber
+          {{ knownFigure(model.cyberIndex) }} · Safety
+          {{ knownFigure(model.safetyIndex) }} · Decision
+          {{ knownFigure(model.decisionIndex) }}
+        </p>
+        <p>
+          Task cost
+          {{
+            model.costPerTaskUsd === null
+              ? "unknown"
+              : "$" + model.costPerTaskUsd + " USD"
+          }}
+          · {{ knownFigure(model.timePerTaskMinutes) }} min ·
+          {{ knownFigure(model.outputTokensPerTask) }} output tokens.
         </p>
         <h3>Local memory estimates</h3>
         <ul v-if="model.hardwareRequirements.length">
@@ -97,7 +108,7 @@ onBeforeUnmount(() => dialog.value?.close());
         </ul>
         <p v-else>No niche scores available.</p>
         <ModelEvidence :slug="model.slug" />
-        <h3>Illustrative provider offers</h3>
+        <h3>Provider offers</h3>
         <ProviderOffers :offers="detail.offers" />
       </template>
     </div>

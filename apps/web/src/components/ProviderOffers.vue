@@ -31,9 +31,8 @@ const grouped = computed(() =>
     <table class="ma-table">
       <caption class="ma-caption">
         <span>
-          Illustrative rates in USD per million tokens, grouped by model and
-          sorted by output rate. The API supplies no expiry or source for these
-          offers.
+          Rates in USD per million tokens, grouped by model and sorted by output
+          rate. The API supplies no expiry or source for these offers.
         </span>
       </caption>
       <thead>

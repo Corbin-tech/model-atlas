@@ -58,7 +58,7 @@ function selectSection(section: string): void {
           </p>
           <p class="ma-footer-status">
             <span class="ma-footer-status-glyph" aria-hidden="true"></span>
-            Illustrative snapshot
+            Sourced catalog snapshot
           </p>
         </section>
 
@@ -109,7 +109,7 @@ function selectSection(section: string): void {
       <div class="ma-footer-bottom">
         <div class="ma-footer-legal">
           <span>© 2026 Atlas</span>
-          <span> Illustrative scores and costs are unverified. </span>
+          <span> Unsourced scores and costs stay unknown. </span>
         </div>
         <a class="ma-footer-link ma-footer-top-link" href="#top"
           >Back to top ↑</a

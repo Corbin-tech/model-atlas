@@ -26,15 +26,16 @@ const alternative = computed(() => {
   if (!current || frontier.value.includes(current)) return null;
   return frontier.value.find(
     (model) =>
-      model.intelligenceIndex >= current.intelligenceIndex &&
-      model.costPerTaskUsd <= current.costPerTaskUsd,
+      (model.intelligenceIndex ?? -Infinity) >=
+        (current.intelligenceIndex ?? Infinity) &&
+      (model.costPerTaskUsd ?? Infinity) <= (current.costPerTaskUsd ?? -1),
   );
 });
 const ordered = computed(() =>
   [...props.models].sort(
     (a, b) =>
-      a.costPerTaskUsd - b.costPerTaskUsd ||
-      b.intelligenceIndex - a.intelligenceIndex,
+      (a.costPerTaskUsd ?? Infinity) - (b.costPerTaskUsd ?? Infinity) ||
+      (b.intelligenceIndex ?? -Infinity) - (a.intelligenceIndex ?? -Infinity),
   ),
 );
 </script>
@@ -47,8 +48,8 @@ const ordered = computed(() =>
     <div>
       <h3 class="ma-card-title">Cost vs. intelligence</h3>
       <p class="ma-copy">
-        Illustrative USD per demo task. Provider rates are quoted separately per
-        million tokens.
+        Cost and score stay unknown until a source states them. Provider rates
+        are quoted separately per million tokens.
       </p>
       <ParetoChart :models="models" :selected="selected.slug" />
     </div>
@@ -75,8 +76,11 @@ const ordered = computed(() =>
             >
             {{ item.name }}</span
           >
-          <span class="num">${{ item.costPerTaskUsd }}</span
-          ><span class="num">{{ item.intelligenceIndex }}</span>
+          <span class="num">{{
+            item.costPerTaskUsd === null ? "unknown" : "$" + item.costPerTaskUsd
+          }}</span><span class="num">{{
+            item.intelligenceIndex ?? "unknown"
+          }}</span>
         </button>
       </div>
       <div class="ma-inspect" aria-live="polite">
@@ -94,7 +98,7 @@ const ordered = computed(() =>
         </p>
         <p v-else>Memory estimate unavailable</p>
         <span class="ma-model-meta"
-          >Illustrative · {{ selected.sampleCount }} samples ·
+          >{{ selected.sampleCount ?? "unknown" }} samples ·
           {{ selected.measuredAt.slice(0, 10) }}</span
         >
         <span v-if="isLowSample(selected)" class="ma-badge ma-badge--warning"

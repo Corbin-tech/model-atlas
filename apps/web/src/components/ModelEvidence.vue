@@ -126,7 +126,7 @@ onMounted(load);
       </template>
       <template v-if="records.benchmarks.length">
         <h3>Benchmark records</h3>
-        <p>These runs do not change the illustrative scores.</p>
+        <p>These runs do not change catalog scores.</p>
         <div v-for="row in records.benchmarks" :key="row.id" class="ma-record">
           {{ row.benchmarkName }} · {{ row.benchmarkVersion }} ·
           {{ row.sampleCount }} samples · {{ row.measuredAt.slice(0, 10) }} UTC

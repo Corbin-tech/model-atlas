@@ -23,18 +23,18 @@ export function comparisonCsv(
   const rows = models.map((model) => {
     const hardware = minimumHardwareRequirement(model, precision);
     return [
-      "Illustrative demo",
+      "Sourced catalog",
       version,
       model.name,
       model.huggingFaceId,
       model.license,
-      model.intelligenceIndex,
-      model.costPerTaskUsd,
+      model.intelligenceIndex ?? "",
+      model.costPerTaskUsd ?? "",
       efficient.has(model) ? "yes" : "no",
       hardware?.precision,
       hardware?.memoryGb,
       hardware?.setup,
-      model.sampleCount,
+      model.sampleCount ?? "",
       isLowSample(model) ? "yes" : "no",
       model.measuredAt,
       Date.parse(model.staleAfter) < now ? "yes" : "no",
@@ -61,7 +61,7 @@ export function downloadComparison(
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "atlas-illustrative-comparison.csv";
+  link.download = "atlas-catalog-comparison.csv";
   link.click();
   window.setTimeout(() => {
     URL.revokeObjectURL(url);
