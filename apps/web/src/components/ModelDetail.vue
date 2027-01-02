@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { alignmentLabels, isLowSample, nicheLabels } from "@model-atlas/shared";
-import { knownFigure, scoreLabel } from "../evidenceFormat";
+import {
+  knownFigure,
+  parameterCountSourceLabel,
+  scoreLabel,
+} from "../evidenceFormat";
 import { useModelDetail } from "../composables/useModelDetail";
 import UiButton from "../ui/UiButton.vue";
 import { utcMinute as utc } from "../evidenceFormat";
@@ -89,7 +93,8 @@ onBeforeUnmount(() => dialog.value?.close());
             >unknown</span
           >
           <template v-else>
-            {{ model.parameterCountBillion }}B · sourced
+            {{ model.parameterCountBillion }}B ·
+            {{ parameterCountSourceLabel(model.parameterCountSource) }}
           </template>
           · Context
           <span

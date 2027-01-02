@@ -2,9 +2,9 @@
 
 A portfolio project by [Corbin-tech](https://github.com/Corbin-tech).
 
-Which open-weight models fit a local memory budget, and which figures still have no source? Model Atlas lists real open-weight models, shows sourced license, parameter and context figures, estimates memory from a sourced parameter count, and leaves scores and costs empty until a permitted source states them.
+Which open-weight models fit a local memory budget, and which figures still have no source? Model Atlas lists real open-weight models, shows sourced license, parameter and context figures, estimates memory from a sourced or derived parameter count, and leaves scores and costs empty until a permitted source states them.
 
-**The portfolio catalog is a sourced snapshot of 68 open-weight models.** Each stated figure carries a model-card or `config.json` citation. Check current terms and measure your own workload before choosing a model.
+**The portfolio catalog is a snapshot of 68 open-weight models.** Card-stated figures carry a model-card or `config.json` citation. Parameter counts missing from the card are filled only when the repository weights metadata supports a figure; those rows are labeled **derived from weights metadata**. Check current terms and measure your own workload before choosing a model.
 
 ![Model Atlas catalog with 68 sourced open-weight models](docs/screenshots/catalog.png)
 
@@ -124,7 +124,7 @@ Use a TCP URL with the `postgres://` or `postgresql://` scheme, a host and exact
 
 ### Migrations and local seeds
 
-Only standard mode needs migrations. Use `node src/db/migrate.mjs` inside the built API distribution. For local development, run `db:migrate` before starting the API. It uses the Drizzle migrator with an explicit `DATABASE_URL` and applies the production URL policy unless `NODE_ENV=development`. Drizzle Kit still handles schema generation. Migration 0003 adds review history and fetch tracking. Migration 0004 adds per-source run ordering. Migration 0005 lets unsourced scores, costs and sample counts stay empty and adds context length. Stop older writers before upgrading. Keep a backup and test on a disposable database first. The health query returns 503 if the database or required schema is unavailable or the catalog has no open-weight models.
+Only standard mode needs migrations. Use `node src/db/migrate.mjs` inside the built API distribution. For local development, run `db:migrate` before starting the API. It uses the Drizzle migrator with an explicit `DATABASE_URL` and applies the production URL policy unless `NODE_ENV=development`. Drizzle Kit still handles schema generation. Migration 0003 adds review history and fetch tracking. Migration 0004 adds per-source run ordering. Migration 0005 lets unsourced scores, costs and sample counts stay empty and adds context length. Migration 0006 stores the parameter-count source type. Stop older writers before upgrading. Keep a backup and test on a disposable database first. The health query returns 503 if the database or required schema is unavailable or the catalog has no open-weight models.
 
 `db:seed` loads the API configuration and refuses to run in production. Development and test modes can write the sourced snapshot. Check the destination before seeding and use a disposable local database. Older local environment files need `NODE_ENV=development` for the plain local connection.
 
@@ -185,7 +185,7 @@ pnpm run build  # production builds
 - Semantic tokens and un-slop rules: `docs/DESIGN_SYSTEM.md`
 - Product research synthesis: `docs/RESEARCH.md`
 
-Catalog scores, niche scores and task costs stay empty until a permitted source states them. Memory envelopes are estimates from a sourced parameter count: `ceil(parameters × bytes/param × 1.15 + 2 GB)`, with 0.5, 1 and 2 bytes per parameter for INT4, INT8 and BF16. Rows without a sourced parameter count have no estimate. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
+Catalog scores, niche scores and task costs stay empty until a permitted source states them. Memory envelopes are estimates from a known parameter count: `ceil(parameters × bytes/param × 1.15 + 2 GB)`, with 0.5, 1 and 2 bytes per parameter for INT4, INT8 and BF16. Rows without a parameter count have no estimate. Card-stated counts stay labeled **sourced**. Counts computed from `model.safetensors.index.json`, safetensors headers or an unambiguous `config.json` architecture formula are a separate source type labeled **derived from weights metadata**, with the method and the exact file URL recorded as the source. Reproduce those figures with `node tools/derive-param-counts.mjs`. The script reads index metadata and safetensors headers only; it never downloads weights. Production ingestion must persist provenance, benchmark versions, timestamps, sample counts, and raw payload hashes before values are treated as measurements.
 
 ## Compare local setups
 

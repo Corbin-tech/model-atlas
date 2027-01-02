@@ -54,7 +54,8 @@ export function catalogEvidenceFor(model: ModelSummary): ModelEvidence {
       field("alignment", undefined),
       field(
         "parameterCountBillion",
-        observationFor(model, "model-card.parameters"),
+        observationFor(model, "model-card.parameters") ??
+          observationFor(model, "weights-metadata.parameters"),
       ),
     ],
   };
